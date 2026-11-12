@@ -1,6 +1,6 @@
 # Změny
 
-## Další verze – první vydání v Mac App Store (připravuje se)
+## 1.0.0 – 2026-11-12 – první vydání v Mac App Store
 
 - Hashline je nově jen v Mac App Store, zdarma. Aktualizace obstará App Store, aplikace už sama nic nehledá (konec DMG a Sparkle).
 - Export do Wordu, OpenDocument, RTF, ePub, LaTeX a dalších formátů přes Pandoc a Soubor ▸ Import přes Pandoc jsou pryč: aplikace z App Store nesmí spouštět jiné programy. Export do Markdownu, HTML, PDF a PNG zůstává. Pandoc jde dál použít ručně v Terminálu.
