@@ -232,7 +232,6 @@ final class UITestSupport: NSObject {
         let target = FileManager.default.temporaryDirectory.appendingPathComponent(folder, isDirectory: true)
         try? FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
         for format in ExportFormat.allCases {
-            if case .pandoc = format, PandocRunner.executable == nil { continue }
             let file = target.appendingPathComponent("export." + format.fileExtension)
             await Exporter.run(session, format: format, to: file, window: window)
         }

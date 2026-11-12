@@ -535,12 +535,12 @@
         }
       }
     },
-    "Arguments:": {
+    "Ask Again Before Sending to a Provider": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Argumenty:"
+            "value": "Před odesláním poskytovateli se znovu zeptat"
           }
         }
       }
@@ -635,52 +635,12 @@
         }
       }
     },
-    "Check for Updates…": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vyhledat aktualizace…"
-          }
-        }
-      }
-    },
-    "Check for updates weekly": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hledat aktualizace jednou týdně"
-          }
-        }
-      }
-    },
     "Choose Folder…": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Vybrat složku…"
-          }
-        }
-      }
-    },
-    "Choose Pandoc…": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vybrat Pandoc…"
-          }
-        }
-      }
-    },
-    "Choose a document to convert to Markdown.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vyberte dokument k převodu do Markdownu."
           }
         }
       }
@@ -711,36 +671,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vyberte složky, kde máte dokumenty v Markdownu."
-          }
-        }
-      }
-    },
-    "Choose the pandoc program (install it from pandoc.org or with Homebrew).": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vyberte program pandoc (nainstalujte ho z pandoc.org nebo přes Homebrew)."
-          }
-        }
-      }
-    },
-    "Choose the program that uploads an image and prints its URL.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vyberte program, který nahraje obrázek a vypíše jeho URL."
-          }
-        }
-      }
-    },
-    "Choose…": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vybrat…"
           }
         }
       }
@@ -951,16 +881,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stáhnout obrázky"
-          }
-        }
-      }
-    },
-    "Download Pandoc": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Stáhnout Pandoc"
           }
         }
       }
@@ -1225,16 +1145,6 @@
         }
       }
     },
-    "Forget": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zapomenout"
-          }
-        }
-      }
-    },
     "Format Table": {
       "localizations": {
         "cs": {
@@ -1301,26 +1211,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Získat klíč"
-          }
-        }
-      }
-    },
-    "HTML, PDF and PNG are exported by Hashline itself. Other formats and File ▸ Import use Pandoc, which you install separately (pandoc.org or “brew install pandoc”). Hashline runs it only for exports and imports you start.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HTML, PDF a PNG exportuje Hashline sám. Ostatní formáty a Soubor ▸ Import používají Pandoc, který se instaluje zvlášť (pandoc.org nebo „brew install pandoc“). Hashline ho spouští jen pro exporty a importy, které sami zahájíte."
-          }
-        }
-      }
-    },
-    "Hashline exports HTML, PDF and PNG by itself. Word, OpenDocument, RTF, ePub, LaTeX and other formats go through Pandoc, a free converter. Install it (pandoc.org or “brew install pandoc”), then choose the program here.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "HTML, PDF a PNG exportuje Hashline sám. Word, OpenDocument, RTF, ePub, LaTeX a další formáty jdou přes Pandoc, bezplatný převodník. Nainstalujte ho (pandoc.org nebo „brew install pandoc“) a pak ho tady vyberte."
           }
         }
       }
@@ -1441,26 +1331,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obrázky ve složce „%@“ potřebují přístup."
-          }
-        }
-      }
-    },
-    "Import": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importovat"
-          }
-        }
-      }
-    },
-    "Import with Pandoc…": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importovat přes Pandoc…"
           }
         }
       }
@@ -1965,16 +1835,6 @@
         }
       }
     },
-    "Not chosen": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nevybráno"
-          }
-        }
-      }
-    },
     "Numbered List": {
       "localizations": {
         "cs": {
@@ -2025,16 +1885,6 @@
         }
       }
     },
-    "OpenDocument (ODT)": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenDocument (ODT)"
-          }
-        }
-      }
-    },
     "Outline": {
       "localizations": {
         "cs": {
@@ -2051,46 +1901,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obrázek PNG"
-          }
-        }
-      }
-    },
-    "Pandoc could not convert the document.\n\n%@": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pandoc dokument nepřevedl.\n\n%@"
-          }
-        }
-      }
-    },
-    "Pandoc is needed for this format": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pro tento formát je potřeba Pandoc"
-          }
-        }
-      }
-    },
-    "Pandoc is needed for this format.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pro tento formát je potřeba Pandoc."
-          }
-        }
-      }
-    },
-    "Pandoc:": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pandoc:"
           }
         }
       }
@@ -2191,16 +2001,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tisk…"
-          }
-        }
-      }
-    },
-    "Program:": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Program:"
           }
         }
       }
@@ -2375,16 +2175,6 @@
         }
       }
     },
-    "Rich Text (RTF)": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Formátovaný text (RTF)"
-          }
-        }
-      }
-    },
     "Save": {
       "localizations": {
         "cs": {
@@ -2487,6 +2277,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odeslat jen výběr"
+          }
+        }
+      }
+    },
+    "Send to %@": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odeslat do %@"
           }
         }
       }
@@ -2953,26 +2753,6 @@
         }
       }
     },
-    "The program receives the image path in place of {file} and must print the image URL. It runs only when switched on here, never through a shell.": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Program dostane cestu k obrázku místo {file} a musí vypsat URL obrázku. Spustí se jen tehdy, když je tady zapnutý, a nikdy přes shell."
-          }
-        }
-      }
-    },
-    "The upload command did not print a URL. %@": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Příkaz pro nahrání nevypsal URL. %@"
-          }
-        }
-      }
-    },
     "Themes": {
       "localizations": {
         "cs": {
@@ -3053,56 +2833,6 @@
         }
       }
     },
-    "Updates": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualizace"
-          }
-        }
-      }
-    },
-    "Upload Image": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nahrát obrázek"
-          }
-        }
-      }
-    },
-    "Upload images with a command": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nahrávat obrázky příkazem"
-          }
-        }
-      }
-    },
-    "Use Pandoc": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Použít Pandoc"
-          }
-        }
-      }
-    },
-    "Use Program": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Použít program"
-          }
-        }
-      }
-    },
     "Use Selection for Find": {
       "localizations": {
         "cs": {
@@ -3156,22 +2886,22 @@
         }
       }
     },
-    "Word (DOCX)": {
-      "localizations": {
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Word (DOCX)"
-          }
-        }
-      }
-    },
     "YAML Front Matter": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "YAML front matter"
+          }
+        }
+      }
+    },
+    "Your message and the document's text (or the selection) will be sent to %@, which processes them under its own terms. Hashline sends nothing anywhere else.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaše zpráva a text dokumentu (nebo výběr) se odešlou poskytovateli %@, který s nimi naloží podle svých podmínek. Nikam jinam Hashline nic neposílá."
           }
         }
       }

@@ -10,8 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hessevalentino/hashline/releases/latest"><img src="https://img.shields.io/github/v/release/Hessevalentino/hashline?label=verze&color=DF4A29" alt="Poslední verze"></a>
-  <a href="https://github.com/Hessevalentino/hashline/releases"><img src="https://img.shields.io/github/downloads/Hessevalentino/hashline/total?label=sta%C5%BEeno&color=DF4A29" alt="Počet stažení"></a>
+  <a href="https://apps.apple.com/app/hashline/idAPPSTOREID"><img src="https://img.shields.io/badge/Mac%20App%20Store-zdarma-0A84FF?logo=apple&logoColor=white" alt="Mac App Store, zdarma"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2ea44f" alt="Licence MIT"></a>
   <img src="https://img.shields.io/badge/open%20source-%E2%9C%93-2ea44f" alt="Open source">
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white" alt="macOS 14 a novější">
@@ -28,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Hessevalentino/hashline/releases/latest/download/Hashline.dmg"><strong>Stáhnout DMG</strong></a>
+  <a href="https://apps.apple.com/app/hashline/idAPPSTOREID"><strong>Stáhnout v Mac App Store</strong></a>
   &nbsp;·&nbsp;
   <a href="https://hashline.hesse.works/">Web projektu</a>
   &nbsp;·&nbsp;
@@ -43,7 +42,7 @@
 ## Obsah
 
 - [Proč Hashline](#proč-hashline)
-- [Stažení a instalace](#stažení-a-instalace)
+- [Instalace](#instalace)
 - [Funkce](#funkce)
 - [Technologie](#technologie)
 - [Výkon](#výkon)
@@ -57,35 +56,15 @@
 - **Soubor je pravda.** Pracuje s obyčejnými `.md` na disku. Žádný vlastní formát ani databáze.
 - **Nativní.** Swift, AppKit a TextKit 2, žádný Electron. Světlý i tmavý režim, zkratky, Undo, Služby, Quick Look.
 - **Rychlý.** Psaní pod 10 ms i v 1MB dokumentu, otevření 1MB souboru zhruba za 0,2 s. Měří se, neodhaduje.
-- **Bezpečný a soukromý.** Sandbox, náhled bez JavaScriptu stránky, sanitizace HTML, žádná telemetrie. Asistent AI je jen volitelný a bez vašeho klíče nic neposílá.
+- **Bezpečný a soukromý.** Sandbox, náhled bez JavaScriptu stránky, sanitizace HTML, žádná telemetrie. Asistent AI je jen volitelný, bez vašeho klíče nic neposílá a před první zprávou poskytovateli se zeptá na souhlas.
 
-## Stažení a instalace
+## Instalace
 
 Požadavky: **macOS 14 Sonoma** nebo novější, Mac s **Apple Silicon**.
 
-Hashline je podepsaný jen ad-hoc (bez placeného účtu Apple Developer), takže macOS stažený soubor napoprvé zablokuje s hláškou, že ho nelze ověřit. Nejrychlejší je jeden příkaz v Terminálu, nebo povolení v Nastavení systému.
+Hashline je zdarma v [Mac App Store](https://apps.apple.com/app/hashline/idAPPSTOREID). Aktualizace obstará App Store.
 
-**Rychle přes Terminál** (doporučeno):
-
-1. Stáhněte [`Hashline.dmg`](https://github.com/Hessevalentino/hashline/releases/latest/download/Hashline.dmg).
-2. Odstraňte příznak „staženo z internetu“:
-
-   ```sh
-   xattr -d com.apple.quarantine ~/Downloads/Hashline.dmg
-   ```
-
-3. Otevřete DMG a přetáhněte Hashline do složky **Aplikace**. Spustí se bez dalších dotazů.
-
-**Bez Terminálu, přes Nastavení systému:**
-
-1. Dvakrát klikněte na `Hashline.dmg`. V hlášce, že soubor nelze ověřit, klikněte na **Hotovo** (ne na „Přesunout do koše“).
-2. Otevřete **Nastavení systému ▸ Soukromí a zabezpečení**, sjeďte dolů do části **Zabezpečení** a u hlášky o `Hashline.dmg` klikněte na **Přesto otevřít**. Potvrďte heslem nebo Touch ID. Tlačítko se ukazuje zhruba hodinu po pokusu o otevření.
-3. Otevřete DMG znovu, v dialogu klikněte na **Otevřít** a přetáhněte Hashline do složky **Aplikace**.
-4. Při prvním spuštění Hashline zopakujte kroky 1–2 pro aplikaci (**Přesto otevřít** u „Hashline“). Pak se spouští normálně.
-
-Když už aplikaci máte v Aplikacích a macOS ji blokuje, pomůže i `xattr -dr com.apple.quarantine /Applications/Hashline.app`.
-
-**Aktualizace:** při druhém spuštění se Hashline zeptá, jestli má jednou týdně hledat nové verze ([Sparkle](https://sparkle-project.org)). Aktualizace jsou podepsané klíčem EdDSA, takže se nainstaluje jen verze z tohoto projektu, a další povolení v Nastavení systému už nevyžadují. Ručně: **Hashline ▸ Vyhledat aktualizace…**
+**Přechod z verze z DMG:** smažte starou kopii z Aplikací a nainstalujte Hashline z App Store. Dokumenty i nastavení zůstanou. Při prvním spuštění se macOS zeptá, jestli nová verze smí k datům té předchozí: klikněte na **Přesto otevřít**. Klíče asistenta AI v Klíčence si vyžádají povolení znovu.
 
 ## Funkce
 
@@ -97,7 +76,7 @@ Když už aplikaci máte v Aplikacích a macOS ji blokuje, pomůže i `xattr -dr
 | 🎨 **Vzhled** | Přepínač ☀︎ / ☾ v liště, témata `theme.json` + `theme.css` (Paper, Tomorrow Night, Solarized), písmo, výška řádku, šířka textu |
 | 📖 **Čtení** | Tlačítko s knížkou v liště (⌘/): jen vykreslený dokument jako čitelná stránka, bez zdrojového kódu |
 | 🧘 **Režimy** | Soustředění F8, psací stroj F9, stavový řádek se slovy, znaky a dobou čtení |
-| 📤 **Export** | Markdown (kopie kamkoli), HTML, PDF se záložkami, PNG, přes [Pandoc](https://pandoc.org) DOCX, ODT, RTF, ePub, LaTeX, MediaWiki, RST, import přes Pandoc |
+| 📤 **Export** | Markdown (kopie kamkoli), HTML, PDF se záložkami, PNG |
 | 🍎 **macOS** | Quick Look pro `.md` ve Finderu, Služby („Nový dokument Hashline s výběrem“), Sdílení, čeština a angličtina, přístupnost |
 | 🤖 **Asistent AI** | Volitelný, ve výchozím stavu vypnutý (Nastavení ▸ Obecné ▸ Pokročilé). Chat u každého dokumentu s Claude, OpenAI nebo DeepSeek na vlastní klíč API (uložený jen v Klíčence), nebo s lokálním modelem v Ollamě či LM Studiu, kdy text neopustí Mac. Na požádání rovnou upravuje text, každý pokyn jde vrátit jedním ⌘Z, volitelná rešerše na webu se zdroji. Vidí jen svůj dokument. |
 | 🔒 **Bezpečnost** | App Sandbox, CSP, allow-list sanitizace HTML, test proti 77 XSS vektorům, ochrana proti nepřátelským dokumentům |
@@ -153,8 +132,8 @@ Přepínač ☀︎ / ☾ v liště nebo podle systému. Editor i náhled mají v
 | Náhled | WebKit (`WKWebView`) bez JavaScriptu stránky, DOM se mění po blocích z izolovaného světa skriptů |
 | Zvýraznění kódu | [highlight.js](https://highlightjs.org) v JavaScriptCore mimo hlavní vlákno |
 | Matematika a diagramy | [KaTeX](https://katex.org) (JavaScriptCore), [Mermaid](https://mermaid.js.org) |
-| Export | WebKit tisk a PDFKit (záložky), volitelně Pandoc |
-| Aktualizace | [Sparkle 2](https://sparkle-project.org) s podpisem EdDSA |
+| Export | WebKit tisk a PDFKit (záložky) |
+| Distribuce | Mac App Store, podpis týmem s hardened runtime |
 | Build a kvalita | XcodeGen, Swift Testing, XCUITest, SwiftLint, os_signpost + Instruments |
 
 Kód: ~11 900 řádků Swiftu v aplikaci a jádru (`HashlineCore`, testovatelné bez UI), ~2 500 řádků testů.
@@ -166,7 +145,7 @@ Kód: ~11 900 řádků Swiftu v aplikaci a jádru (`HashlineCore`, testovatelné
 | Latence psaní v 1MB dokumentu | < 16 ms | p50 ~6 ms, p95 ~7 ms |
 | Otevření 1MB souboru | < 200 ms | 187–202 ms |
 | Přepnutí režimu nebo tématu (1 MB) | < 50 ms | 2–40 ms (první přepnutí tématu až 70 ms) |
-| Velikost aplikace | < 15 MB | 14 MB |
+| Velikost aplikace | < 15 MB | 8,6 MB |
 
 Měří se přes `os_signpost` v Instruments a skriptem `scripts/bench-typing.sh`.
 
@@ -181,6 +160,8 @@ cd hashline
 xcodegen generate
 open Hashline.xcodeproj
 ```
+
+Projekt podepisuje tým autora (`DEVELOPMENT_TEAM` v `project.yml`). Pro vlastní build ho nahraďte svým Team ID, případně předejte `DEVELOPMENT_TEAM=<vaše ID>` příkazu `xcodebuild`. Aplikace, framework i rozšíření musí mít stejný tým, jinak sdílený framework neprojde library validation.
 
 Testy a měření z příkazové řádky:
 
@@ -201,11 +182,10 @@ Fixtures/                   testovací korpus: kódování, konce řádků, XSS,
 Support/                    Info.plist a entitlements
 scripts/                    vydání, lokalizace, měření a ověřovací skripty
 project.yml                 XcodeGen (Hashline.xcodeproj se generuje, není v gitu)
-appcast.xml                 kanál aktualizací Sparkle
 ```
 
-Vydání nové verze: `scripts/release.sh`.
+Vydání nové verze do App Store Connect: `scripts/release.sh`.
 
 ## Licence
 
-Hashline je open source pod licencí [MIT](LICENSE). Převzaté části (MacDown, highlight.js, KaTeX, Mermaid, gemoji, Sparkle, swift-markdown, cmark-gfm) mají vlastní licence, viz [Sources/Hashline/Resources/Licenses](Sources/Hashline/Resources/Licenses).
+Hashline je open source pod licencí [MIT](LICENSE). Převzaté části (MacDown, highlight.js, KaTeX, Mermaid, gemoji, swift-markdown, cmark-gfm) mají vlastní licence, viz [Sources/Hashline/Resources/Licenses](Sources/Hashline/Resources/Licenses).

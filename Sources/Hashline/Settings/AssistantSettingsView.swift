@@ -5,6 +5,7 @@ import SwiftUI
 struct AdvancedSettings: View {
     @AppStorage(AssistantSettings.enabledKey) private var assistantEnabled = false
     @State private var isExpanded = AssistantSettings.isEnabled
+    @State private var hasConsent = AssistantConsent.hasAnyGranted()
 
     var body: some View {
         Section {
@@ -30,6 +31,12 @@ struct AdvancedSettings: View {
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
+                        if hasConsent {
+                            Button("Ask Again Before Sending to a Provider") {
+                                AssistantConsent.revokeAll()
+                                hasConsent = false
+                            }
+                        }
                     }
                 }
                 .padding(.top, 6)

@@ -1,5 +1,13 @@
 # Změny
 
+## Další verze – první vydání v Mac App Store (připravuje se)
+
+- Hashline je nově jen v Mac App Store, zdarma. Aktualizace obstará App Store, aplikace už sama nic nehledá (konec DMG a Sparkle).
+- Export do Wordu, OpenDocument, RTF, ePub, LaTeX a dalších formátů přes Pandoc a Soubor ▸ Import přes Pandoc jsou pryč: aplikace z App Store nesmí spouštět jiné programy. Export do Markdownu, HTML, PDF a PNG zůstává. Pandoc jde dál použít ručně v Terminálu.
+- Nahrávání obrázků vlastním příkazem je pryč ze stejného důvodu. Vložené obrázky se dál ukládají do `assets/` vedle dokumentu.
+- Asistent AI se před první zprávou poskytovateli v cloudu zeptá, jestli mu smí poslat text, a jmenuje ho. Souhlas jde odvolat v Nastavení ▸ Obecné ▸ Pokročilé. Lokální servery (Ollama, LM Studio) se neptají.
+- Aplikace je menší (8,6 MB místo 13 MB).
+
 ## 0.3.6 – 2026-10-28
 
 - Náhled, export i Quick Look kreslí vložené SVG (`<svg>…</svg>` přímo v textu nebo blok ` ```svg `) jako obrázek místo kódu. Pouští se jen statická grafika, skripty, animace a odkazy ven zůstávají zakázané.

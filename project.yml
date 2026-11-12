@@ -21,13 +21,15 @@ settings:
     # String Catalogs: the compiler lists localizable strings (scripts/sync-strings.sh).
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    # Mac App Store (ADR 0020): one team signs everything, so library validation accepts the
+    # HashlineCore.framework shared with Quick Look. Local builds use Apple Development; the App
+    # Store export re-signs with Apple Distribution.
+    DEVELOPMENT_TEAM: 395JXZ2H3J
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
 packages:
   HashlineCore:
     path: .
-  # Updates (ADR 0018). Pre-approved dependency: EdDSA-signed updates without a Developer ID.
-  Sparkle:
-    url: https://github.com/sparkle-project/Sparkle
-    from: 2.6.0
 targets:
   Hashline:
     type: application
@@ -40,11 +42,13 @@ targets:
       - path: Sources/Hashline/Resources/Themes
         type: folder
         buildPhase: resources
+      # Required-reason APIs for App Store review (ADR 0020).
+      - path: Support/PrivacyInfo.xcprivacy
+        buildPhase: resources
     dependencies:
       - package: HashlineCore
         embed: true
       - target: HashlineQuickLook
-      - package: Sparkle
     settings:
       base:
         PRODUCT_NAME: Hashline
@@ -52,12 +56,6 @@ targets:
         INFOPLIST_FILE: Support/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: Support/Hashline.entitlements
-        CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_IDENTITY: "-"
-        # Off for local ad-hoc signing: with it, library validation rejects the shared
-        # HashlineCore.framework (ad-hoc binaries have no Team ID). F11 signs with Developer ID
-        # and turns it on for notarization (ADR 0016).
-        ENABLE_HARDENED_RUNTIME: NO
         GENERATE_INFOPLIST_FILE: NO
       configs:
         Profile:
@@ -83,12 +81,6 @@ targets:
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../../../../Frameworks"
         INFOPLIST_FILE: Support/QuickLook-Info.plist
         CODE_SIGN_ENTITLEMENTS: Support/QuickLook.entitlements
-        CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_IDENTITY: "-"
-        # Off for local ad-hoc signing: with it, library validation rejects the shared
-        # HashlineCore.framework (ad-hoc binaries have no Team ID). F11 signs with Developer ID
-        # and turns it on for notarization (ADR 0016).
-        ENABLE_HARDENED_RUNTIME: NO
         GENERATE_INFOPLIST_FILE: NO
         SKIP_INSTALL: YES
   HashlineUITests:
@@ -101,7 +93,6 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: cz.hashline.HashlineUITests
-        CODE_SIGN_IDENTITY: "-"
         GENERATE_INFOPLIST_FILE: YES
 schemes:
   Hashline:

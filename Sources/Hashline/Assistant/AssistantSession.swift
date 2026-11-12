@@ -33,6 +33,8 @@ final class AssistantSession {
     var draft = ""
     /// Research on the web for the next messages (costs extra; off by default).
     var searchesWeb = false
+    /// Set when a message waits for the user to agree to send text to this cloud provider.
+    private(set) var consentProvider: AssistantProvider?
     /// Set when a message waits for the user to confirm sending a large document.
     private(set) var largeDocumentEstimate: Int?
     @ObservationIgnored private var isLargeDocumentConfirmed = false
@@ -96,6 +98,11 @@ final class AssistantSession {
             showError(String(localized: "The API key is missing in Settings."))
             return
         }
+        guard AssistantConsent.isGranted(for: model.provider) else {
+            consentProvider = model.provider
+            return
+        }
+        consentProvider = nil
         let text = document.text
         let selection = document.selection
         // Each message sends the whole document: ask once per conversation before a large one goes out.
@@ -138,6 +145,17 @@ final class AssistantSession {
         largeDocumentEstimate = nil
     }
 
+    func grantConsent(using available: [AssistantModel]) {
+        guard let provider = consentProvider else { return }
+        AssistantConsent.grant(for: provider)
+        send(using: available)
+    }
+
+    /// The message stays in the field; nothing was sent.
+    func declineConsent() {
+        consentProvider = nil
+    }
+
     func stop() {
         task?.cancel()
     }
@@ -148,6 +166,7 @@ final class AssistantSession {
         messages = []
         turns = []
         largeDocumentEstimate = nil
+        consentProvider = nil
         isLargeDocumentConfirmed = false
         document.clearHighlights()
     }

@@ -47,7 +47,7 @@ struct EditorSettingsView: View {
     }
 }
 
-/// What a new window shows, updates and advanced settings.
+/// What a new window shows and advanced settings.
 struct GeneralSettingsView: View {
     @AppStorage(PreviewSettings.showsPreviewKey) private var showsPreview = true
     @AppStorage(LibrarySettings.showsLibraryKey) private var showsLibrary = false
@@ -57,14 +57,6 @@ struct GeneralSettingsView: View {
             Section("Windows") {
                 Toggle("Show the preview", isOn: $showsPreview)
                 Toggle("Show the sidebar", isOn: $showsLibrary)
-            }
-            if Updater.isEnabled {
-                Section("Updates") {
-                    Toggle("Check for updates weekly", isOn: Binding(
-                        get: { Updater.shared.automaticallyChecks },
-                        set: { Updater.shared.automaticallyChecks = $0 }))
-                    Button("Check for Updates…") { Updater.shared.checkForUpdates() }
-                }
             }
             AdvancedSettings()
         }

@@ -59,6 +59,9 @@ extension AssistantFake {
         textView.breakUndoCoalescing()
         let assistant = session.assistant
 
+        let restoreConsent = await checkConsent(assistant, undoManager: undoManager, failures: &failures)
+        defer { restoreConsent() }
+
         // An instruction edits the document while it is read-only, then it is one undo step.
         assistant.draft = "Replace the word"
         assistant.send(using: AssistantKeys.shared.models)
@@ -78,6 +81,28 @@ extension AssistantFake {
         await waitUntilIdle(assistant)
         if textView.string != original { failures.append("text after stop: \(textView.string)") }
         if !textView.isEditable { failures.append("read-only after stop") }
+    }
+
+    /// A cloud provider without consent: nothing is sent and the message stays in the field. The Debug
+    /// build shares the user's defaults, so the returned closure restores their consent.
+    @MainActor
+    private static func checkConsent(_ assistant: AssistantSession, undoManager: UndoManager,
+                                     failures: inout [String]) async -> () -> Void {
+        let models = AssistantKeys.shared.models
+        guard let provider = assistant.resolvedModel(from: models)?.provider, !provider.isLocal else { return {} }
+        let hadConsent = AssistantConsent.isGranted(for: provider)
+        let restore = { if !hadConsent { AssistantConsent.revoke(for: provider) } }
+        AssistantConsent.revoke(for: provider)
+        assistant.draft = "Replace the word"
+        assistant.send(using: models)
+        if assistant.consentProvider != provider { failures.append("no consent prompt") }
+        if assistant.isRunning || !assistant.messages.isEmpty { failures.append("sent without consent") }
+        assistant.grantConsent(using: models)
+        await waitUntilIdle(assistant)
+        if assistant.messages.isEmpty { failures.append("not sent after consent") }
+        undoManager.undo()
+        assistant.clear()
+        return restore
     }
 
     /// `-HashlineAssistantLocalSelfTest ollama|lmstudio`: one real instruction to the first model of

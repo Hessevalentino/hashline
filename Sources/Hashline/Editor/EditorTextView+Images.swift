@@ -1,7 +1,7 @@
 import AppKit
 import HashlineCore
 
-/// Dropping and pasting images, optional upload, and document-wide image actions.
+/// Dropping and pasting images and document-wide image actions.
 extension EditorTextView {
     var documentURL: URL? { window?.representedURL }
 
@@ -25,35 +25,7 @@ extension EditorTextView {
         let end = NSRange(location: selection.location + (markdown as NSString).length, length: 0)
         breakUndoCoalescing()
         apply(TextEdit(range: selection, replacement: markdown, selection: end), actionName: "Insert Image")
-        uploadInsertedImages(markdown)
         return true
-    }
-
-    /// With an uploader configured, replaces the local links just inserted by the uploaded URLs.
-    private func uploadInsertedImages(_ markdown: String) {
-        guard let configuration = ImageUploader.configuration, let documentURL else { return }
-        let links = markdown.split(separator: "\n").compactMap { line -> (String, URL)? in
-            guard let open = line.range(of: "]("), line.hasSuffix(")") else { return nil }
-            let relative = String(line[open.upperBound..<line.index(before: line.endIndex)])
-            guard case .local(let file) = ImageLinks.resolve(relative, base: documentURL.deletingLastPathComponent())
-            else { return nil }
-            return (relative, file)
-        }
-        for (relative, file) in links {
-            Task { @MainActor [weak self] in
-                do {
-                    let url = try await ImageUploader.upload(file, with: configuration)
-                    self?.replaceImageSource(relative, with: url.absoluteString)
-                } catch {
-                    NSAlert(error: error).runModal()
-                }
-            }
-        }
-    }
-
-    /// Replaces every `(source)` image reference with `(replacement)` as one undo step.
-    func replaceImageSource(_ source: String, with replacement: String) {
-        replaceImageSources([source: replacement], actionName: "Upload Image")
     }
 
     func replaceImageSources(_ mapping: [String: String], actionName: LocalizedStringResource) {

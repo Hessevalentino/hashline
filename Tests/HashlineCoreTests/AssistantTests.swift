@@ -316,3 +316,38 @@ struct OpenAIResponsesTests {
         }
     }
 }
+
+/// App Review 5.1.2(i): nothing goes to a cloud provider before the user agrees to that provider.
+struct AssistantConsentTests {
+    private func defaults() throws -> UserDefaults {
+        let name = "AssistantConsentTests-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: name))
+        defaults.removePersistentDomain(forName: name)
+        return defaults
+    }
+
+    @Test func cloudProviderNeedsConsentPerProvider() throws {
+        let defaults = try defaults()
+        #expect(!AssistantConsent.isGranted(for: .claude, in: defaults))
+        AssistantConsent.grant(for: .claude, in: defaults)
+        #expect(AssistantConsent.isGranted(for: .claude, in: defaults))
+        #expect(!AssistantConsent.isGranted(for: .openAI, in: defaults))
+    }
+
+    @Test func localServerNeedsNoConsent() throws {
+        let defaults = try defaults()
+        #expect(AssistantConsent.isGranted(for: .ollama, in: defaults))
+        #expect(AssistantConsent.isGranted(for: .lmStudio, in: defaults))
+    }
+
+    @Test func revokeAsksAgain() throws {
+        let defaults = try defaults()
+        AssistantConsent.grant(for: .claude, in: defaults)
+        AssistantConsent.grant(for: .deepSeek, in: defaults)
+        #expect(AssistantConsent.hasAnyGranted(in: defaults))
+        AssistantConsent.revokeAll(in: defaults)
+        #expect(!AssistantConsent.isGranted(for: .claude, in: defaults))
+        #expect(!AssistantConsent.isGranted(for: .deepSeek, in: defaults))
+        #expect(!AssistantConsent.hasAnyGranted(in: defaults))
+    }
+}

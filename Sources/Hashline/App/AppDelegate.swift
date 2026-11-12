@@ -15,7 +15,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = services
-        Updater.shared.start()
         #if DEBUG || HASHLINE_TEST_HOOKS
         testSupport.applicationDidFinishLaunching()
         #endif

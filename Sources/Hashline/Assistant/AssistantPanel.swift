@@ -194,6 +194,9 @@ private struct Composer: View {
         VStack(alignment: .leading, spacing: 0) {
             ResizeHandle(lines: $lines, dragStartLines: $dragStartLines)
             VStack(alignment: .leading, spacing: 6) {
+                if let provider = session.consentProvider {
+                    ConsentNotice(session: session, models: models, provider: provider)
+                }
                 if let estimate = session.largeDocumentEstimate {
                     LargeDocumentNotice(session: session, models: models, estimate: estimate)
                 }
@@ -285,6 +288,31 @@ private struct ResizeHandle: View {
                 lines = min(max(lines + step, AssistantSettings.inputLines.lowerBound),
                             AssistantSettings.inputLines.upperBound)
             }
+    }
+}
+
+/// Before the first message to a cloud provider: who gets the text (App Review 5.1.2(i)).
+private struct ConsentNotice: View {
+    let session: AssistantSession
+    let models: [AssistantModel]
+    let provider: AssistantProvider
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("""
+                Your message and the document's text (or the selection) will be sent to \(provider.displayName), \
+                which processes them under its own terms. Hashline sends nothing anywhere else.
+                """)
+                .font(.caption)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Button("Send to \(provider.displayName)") { session.grantConsent(using: models) }
+                Button("Cancel", role: .cancel) { session.declineConsent() }
+            }
+            .controlSize(.small)
+        }
+        .padding(8)
+        .background(.blue.opacity(0.10), in: RoundedRectangle(cornerRadius: 6))
     }
 }
 

@@ -49,6 +49,8 @@
 	<string>0.3.6</string>
 	<key>CFBundleVersion</key>
 	<string>15</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
@@ -76,14 +78,6 @@
 			</array>
 		</dict>
 	</array>
-	<key>SUEnableInstallerLauncherService</key>
-	<true/>
-	<key>SUFeedURL</key>
-	<string>https://raw.githubusercontent.com/Hessevalentino/hashline/main/appcast.xml</string>
-	<key>SUPublicEDKey</key>
-	<string>QejvlBIrInH6flICaXrwKtztH8j0ccHAcKW4B6hhvZk=</string>
-	<key>SUScheduledCheckInterval</key>
-	<integer>604800</integer>
 	<key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict>

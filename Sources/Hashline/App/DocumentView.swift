@@ -244,9 +244,6 @@ struct PreviewCommands: Commands {
         CommandGroup(before: .sidebar) {
             ViewModeCommands()
         }
-        CommandGroup(after: .appInfo) {
-            UpdateCommand()
-        }
         CommandGroup(after: .newItem) {
             Button("New Document in Library") {
                 LibraryStore.shared.createDocument(besides: NSApp.keyWindow)
@@ -263,7 +260,6 @@ struct PreviewCommands: Commands {
         CommandGroup(replacing: .importExport) {
             Menu("Export") {
                 ForEach(ExportFormat.allCases, id: \.identifier) { format in
-                    if case .pandoc(.docx) = format { Divider() }
                     Button(String(localized: "\(format.title)…")) {
                         session.map { Exporter.export($0, format: format) }
                     }
@@ -281,7 +277,6 @@ struct PreviewCommands: Commands {
                 .disabled(session == nil)
             Button("Send with AirDrop…") { session.map(Sharing.sendWithAirDrop) }
                 .disabled(session == nil)
-            Button("Import with Pandoc…") { Exporter.importDocument() }
         }
         CommandGroup(replacing: .printItem) {
             // ⌘P is Quick Open (as in Typora and code editors); printing uses the preview.
@@ -347,17 +342,5 @@ private struct ViewModeCommands: View {
         Binding(get: { binding.wrappedValue }, set: { value in
             ModeSwitchMetrics.measure(name) { binding.wrappedValue = value }
         })
-    }
-}
-
-/// Hashline ▸ Check for Updates… (release builds only).
-private struct UpdateCommand: View {
-    @State private var updater = Updater.shared
-
-    var body: some View {
-        if Updater.isEnabled {
-            Button("Check for Updates…") { updater.checkForUpdates() }
-                .disabled(!updater.canCheckForUpdates)
-        }
     }
 }

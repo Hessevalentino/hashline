@@ -5,11 +5,6 @@ import UniformTypeIdentifiers
 /// What a document can be exported to.
 enum ExportFormat: Hashable, CaseIterable {
     case markdown, html, pdf, png
-    case pandoc(PandocFormat)
-
-    static var allCases: [ExportFormat] {
-        [.markdown, .html, .pdf, .png] + PandocFormat.allCases.map(ExportFormat.pandoc)
-    }
 
     var title: String {
         switch self {
@@ -17,10 +12,6 @@ enum ExportFormat: Hashable, CaseIterable {
         case .html: "HTML"
         case .pdf: "PDF"
         case .png: String(localized: "PNG Image")
-        case .pandoc(.docx): String(localized: "Word (DOCX)")
-        case .pandoc(.odt): String(localized: "OpenDocument (ODT)")
-        case .pandoc(.rtf): String(localized: "Rich Text (RTF)")
-        case .pandoc(let format): format.title
         }
     }
 
@@ -30,14 +21,10 @@ enum ExportFormat: Hashable, CaseIterable {
         case .html: "html"
         case .pdf: "pdf"
         case .png: "png"
-        case .pandoc(let format): format.fileExtension
         }
     }
 
-    var identifier: String {
-        if case .pandoc(let format) = self { return "pandoc-" + format.rawValue }
-        return fileExtension
-    }
+    var identifier: String { fileExtension }
 
     init?(identifier: String) {
         guard let format = Self.allCases.first(where: { $0.identifier == identifier }) else { return nil }
@@ -49,7 +36,7 @@ enum ExportFormat: Hashable, CaseIterable {
     }
 }
 
-/// File ▸ Export: HTML, PDF and PNG from the same renderer as the preview; other formats via Pandoc.
+/// File ▸ Export: Markdown, and HTML, PDF and PNG from the same renderer as the preview.
 @MainActor
 enum Exporter {
     private static let lastFormatKey = "lastExportFormat"
@@ -82,7 +69,6 @@ enum Exporter {
             guard response == .OK, let url = panel.url else { return }
             MainActor.assumeIsolated {
                 UserDefaults.standard.set(chosen.identifier, forKey: lastFormatKey)
-                if case .pandoc = chosen, !PandocRunner.ensureConfigured(for: window) { return }
                 Task { await run(session, format: chosen, to: url, window: window) }
             }
         }
@@ -100,7 +86,6 @@ enum Exporter {
             case .html: try await writeHTML(input, to: url)
             case .pdf: try await writePDF(input, to: url)
             case .png: try await writePNG(input, to: url)
-            case .pandoc(let pandocFormat): try await writePandoc(input, format: pandocFormat, to: url)
             }
             let elapsed = (ContinuousClock.now - started).milliseconds
             Performance.logger.notice(
@@ -187,15 +172,6 @@ enum Exporter {
         try await page.pngData().write(to: url, options: .atomic)
     }
 
-    private static func writePandoc(_ input: Input, format: PandocFormat, to url: URL) async throws {
-        let output = "export." + format.fileExtension
-        let arguments = Pandoc.exportArguments(format: format, outputPath: output,
-                                               resourcePath: input.documentURL?.deletingLastPathComponent())
-        let data = try await PandocRunner.run(arguments: arguments, input: Data((input.text as String).utf8),
-                                              resultFile: output)
-        try data.write(to: url, options: .atomic)
-    }
-
     private static func replaceItem(at url: URL, with source: URL) throws {
         let data = try Data(contentsOf: source)
         try data.write(to: url, options: .atomic)
@@ -231,37 +207,6 @@ enum Exporter {
         if body.contains("class=\"katex") { sheet += css("katex-inline") }
         return sheet
     }
-
-    // MARK: Import
-
-    /// File ▸ Import: converts a Word, OpenDocument, RTF, ePub, HTML… file with Pandoc to Markdown,
-    /// asks where to save it and opens it.
-    static func importDocument() {
-        guard PandocRunner.ensureConfigured(for: NSApp.keyWindow) else { return }
-        let open = NSOpenPanel()
-        open.prompt = String(localized: "Import")
-        open.message = String(localized: "Choose a document to convert to Markdown.")
-        open.allowedContentTypes = Pandoc.importExtensions.compactMap { UTType(filenameExtension: $0) }
-        guard open.runModal() == .OK, let source = open.url,
-              let data = try? Data(contentsOf: source),
-              let arguments = Pandoc.importArguments(fileExtension: source.pathExtension, inputPath: "in") else {
-            return
-        }
-        Task {
-            do {
-                let markdown = try await PandocRunner.run(arguments: arguments, input: data)
-                let save = NSSavePanel()
-                save.allowedContentTypes = [.markdown]
-                save.nameFieldStringValue = source.deletingPathExtension().lastPathComponent + ".md"
-                if let library = LibraryStore.shared.targetFolder { save.directoryURL = library }
-                guard save.runModal() == .OK, let target = save.url else { return }
-                try markdown.write(to: target, options: .atomic)
-                LibraryStore.shared.openDocument(at: target, besides: NSApp.keyWindow)
-            } catch {
-                NSAlert(error: error).runModal()
-            }
-        }
-    }
 }
 
 /// The format menu under the save panel (⇧⌘E).
@@ -277,7 +222,6 @@ private final class FormatAccessory: NSObject {
         for format in ExportFormat.allCases {
             popUp.addItem(withTitle: format.title)
             popUp.lastItem?.representedObject = format.identifier
-            if case .pandoc(.docx) = format { popUp.menu?.insertItem(.separator(), at: popUp.numberOfItems - 1) }
         }
         popUp.selectItem(withTitle: selected.title)
         let label = NSTextField(labelWithString: String(localized: "Format:"))

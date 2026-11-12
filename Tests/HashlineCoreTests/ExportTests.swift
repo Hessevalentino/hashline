@@ -62,17 +62,6 @@ struct ExportTests {
         #expect(ExportDocument.outlineParents(levels: []).isEmpty)
     }
 
-    @Test func pandocArgumentsAreAnArray() {
-        let arguments = Pandoc.exportArguments(format: .docx, outputPath: "/tmp/out file.docx",
-                                               resourcePath: URL(fileURLWithPath: "/docs"))
-        #expect(arguments == ["--from", "gfm+tex_math_dollars+footnotes+yaml_metadata_block", "--to", "docx",
-                              "--standalone", "--output", "/tmp/out file.docx", "--resource-path", "/docs"])
-        #expect(PandocFormat.latex.fileExtension == "tex")
-        #expect(Pandoc.importArguments(fileExtension: "DOCX", inputPath: "in")
-                == ["--from", "docx", "--to", "gfm-tex_math_gfm+tex_math_dollars", "--wrap", "none", "in"])
-        #expect(Pandoc.importArguments(fileExtension: "pages", inputPath: "in") == nil)
-    }
-
     /// The exported page parses as well-formed markup after tidying (no unclosed elements).
     @Test func exportedHTMLParses() throws {
         let text = Self.source as NSString

@@ -4,11 +4,6 @@ import UniformTypeIdentifiers
 
 enum ImageSettings {
     static let perDocumentFolderKey = "imagesPerDocumentFolder"
-    static let uploaderEnabledKey = "imageUploaderEnabled"
-    /// Security-scoped bookmark of the upload program the user chose (the sandbox runs only files
-    /// the app may read, so a typed path would silently fail).
-    static let uploaderBookmarkKey = "imageUploaderBookmark"
-    static let uploaderArgumentsKey = "imageUploaderArguments"
     /// Remote images in the preview reveal to their server that the document was opened.
     static let loadsRemoteImagesKey = "loadsRemoteImages"
 
@@ -103,85 +98,5 @@ enum ImageInsertion {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd-HHmmss"
         return formatter.string(from: .now)
-    }
-}
-
-/// Uploads an image with a user-configured command (PicGo, uPic, own script). The command gets the
-/// file path as a separate argument, never through a shell, and must print the URL.
-enum ImageUploader {
-    struct Configuration: Sendable {
-        let executable: URL
-        let arguments: [String]
-    }
-
-    /// Only when switched on and a program was chosen.
-    @MainActor
-    static var configuration: Configuration? {
-        let defaults = UserDefaults.standard
-        guard defaults.bool(forKey: ImageSettings.uploaderEnabledKey), let executable = chosenProgram else {
-            return nil
-        }
-        let template = defaults.string(forKey: ImageSettings.uploaderArgumentsKey) ?? "{file}"
-        return Configuration(executable: executable, arguments: template.split(separator: " ").map(String.init))
-    }
-
-    /// The program chosen in Settings, with sandbox access started.
-    @MainActor
-    static var chosenProgram: URL? {
-        guard let data = UserDefaults.standard.data(forKey: ImageSettings.uploaderBookmarkKey) else { return nil }
-        var isStale = false
-        guard let url = try? URL(resolvingBookmarkData: data, options: .withSecurityScope,
-                                 bookmarkDataIsStale: &isStale) else { return nil }
-        _ = url.startAccessingSecurityScopedResource()
-        return url
-    }
-
-    @MainActor
-    static func chooseProgram() -> URL? {
-        let panel = NSOpenPanel()
-        panel.message = String(localized: "Choose the program that uploads an image and prints its URL.")
-        panel.prompt = String(localized: "Use Program")
-        panel.canChooseDirectories = false
-        panel.showsHiddenFiles = true
-        panel.treatsFilePackagesAsDirectories = true
-        guard panel.runModal() == .OK, let url = panel.url,
-              let bookmark = try? url.bookmarkData(options: .withSecurityScope) else { return nil }
-        UserDefaults.standard.set(bookmark, forKey: ImageSettings.uploaderBookmarkKey)
-        return url
-    }
-
-    enum UploadError: LocalizedError {
-        case failed(String)
-
-        var errorDescription: String? {
-            if case .failed(let output) = self {
-                return String(localized: "The upload command did not print a URL. \(output)")
-            }
-            return nil
-        }
-    }
-
-    /// Runs off the main thread; 60 s timeout.
-    static func upload(_ file: URL, with configuration: Configuration) async throws -> URL {
-        try await Task.detached(priority: .userInitiated) {
-            let process = Process()
-            process.executableURL = configuration.executable
-            process.arguments = configuration.arguments.map { $0 == "{file}" ? file.path : $0 }
-            if !configuration.arguments.contains("{file}") { process.arguments?.append(file.path) }
-            let output = Pipe()
-            process.standardOutput = output
-            process.standardError = output
-            try process.run()
-            let deadline = Date(timeIntervalSinceNow: 60)
-            while process.isRunning, Date() < deadline { try await Task.sleep(for: .milliseconds(100)) }
-            if process.isRunning { process.terminate() }
-            let data = output.fileHandleForReading.readDataToEndOfFile()
-            let text = String(bytes: data, encoding: .utf8) ?? ""
-            let url = text.split(whereSeparator: \.isNewline).reversed()
-                .first { $0.hasPrefix("http://") || $0.hasPrefix("https://") }
-                .flatMap { URL(string: String($0).trimmingCharacters(in: .whitespaces)) }
-            guard let url else { throw UploadError.failed(String(text.suffix(300))) }
-            return url
-        }.value
     }
 }
