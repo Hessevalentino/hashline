@@ -10,6 +10,11 @@ final class AssistantUITests: XCTestCase {
         app.launchArguments = ["-ApplePersistenceIgnoreState", "YES", "-AppleLanguages", "(en)",
                                "-assistantEnabled", "YES", "-showsAssistant", "YES",
                                "-HashlineAssistantFake", "YES", "-HashlineUITestDocument", name]
+        // Consent comes from the argument domain so the user's own consent stays untouched;
+        // the consent prompt itself is covered by the self-test and AssistantConsentTests.
+        for provider in ["claude", "openai", "deepseek"] {
+            app.launchArguments += ["-assistantConsent.\(provider)", "YES"]
+        }
         app.launch()
         defer { app.terminate() }
         let window = app.windows[name]

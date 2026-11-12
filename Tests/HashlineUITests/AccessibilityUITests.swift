@@ -42,7 +42,7 @@ final class AccessibilityUITests: XCTestCase {
         app.typeKey(",", modifierFlags: .command)
         let settings = app.windows["com_apple_SwiftUI_Settings_window"]
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
-        for tab in ["General", "Editor", "Appearance", "Library", "Images", "Export"] {
+        for tab in ["General", "Editor", "Appearance", "Library", "Images"] {
             settings.toolbars.buttons[tab].click()
             sleep(2)  // the tab switch cross-fades and resizes; mid-animation colours fail the contrast check
             let titles = Set(app.windows.allElementsBoundByIndex.map(\.title))

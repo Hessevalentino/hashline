@@ -4,7 +4,8 @@
 # Connect (What's New, then Add for Review).
 # Usage: scripts/release.sh <version> <build> [--export-only]
 #   --export-only builds the signed .pkg in build/release without uploading, committing or tagging.
-# The version must match CFBundleShortVersionString/CFBundleVersion in Support/Info.plist.
+# The version must match CFBundleShortVersionString/CFBundleVersion in Support/Info.plist;
+# the Quick Look extension gets the same version.
 # App Store Connect API key (Users and Access ▸ Integrations), never in the repo:
 #   ASC_KEY_ID, ASC_ISSUER_ID and ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8
 set -euo pipefail
@@ -27,6 +28,10 @@ plist_version=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" Su
 plist_build=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" Support/Info.plist)
 [[ "$plist_version" == "$VERSION" && "$plist_build" == "$BUILD" ]] || {
   echo "Info.plist has $plist_version ($plist_build); set it to $VERSION ($BUILD) first." >&2; exit 1; }
+# App Store Connect warns (90473) when the Quick Look extension's version differs from the app's.
+for key value in CFBundleShortVersionString "$VERSION" CFBundleVersion "$BUILD"; do
+  /usr/libexec/PlistBuddy -c "Set $key $value" Support/QuickLook-Info.plist
+done
 
 echo "== Archive"
 xcodegen generate >/dev/null
@@ -64,7 +69,7 @@ fi
 echo "Uploaded build $VERSION ($BUILD). App Store Connect processes it for a few minutes."
 
 echo "== Git"
-git add Support/Info.plist CHANGELOG.md
+git add Support/Info.plist Support/QuickLook-Info.plist CHANGELOG.md
 git commit -m "Release $VERSION ($BUILD)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || true
 git tag -f "v$VERSION"
 git push origin HEAD --tags

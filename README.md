@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/hashline/idAPPSTOREID"><img src="https://img.shields.io/badge/Mac%20App%20Store-zdarma-0A84FF?logo=apple&logoColor=white" alt="Mac App Store, zdarma"></a>
+  <a href="https://apps.apple.com/app/hashline/id6833908694"><img src="https://img.shields.io/badge/Mac%20App%20Store-zdarma-0A84FF?logo=apple&logoColor=white" alt="Mac App Store, zdarma"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2ea44f" alt="Licence MIT"></a>
   <img src="https://img.shields.io/badge/open%20source-%E2%9C%93-2ea44f" alt="Open source">
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white" alt="macOS 14 a novější">
@@ -27,7 +27,7 @@
 </p>
 
 <p align="center">
-  <a href="https://apps.apple.com/app/hashline/idAPPSTOREID"><strong>Stáhnout v Mac App Store</strong></a>
+  <a href="https://apps.apple.com/app/hashline/id6833908694"><strong>Stáhnout v Mac App Store</strong></a>
   &nbsp;·&nbsp;
   <a href="https://hashline.hesse.works/">Web projektu</a>
   &nbsp;·&nbsp;
@@ -62,7 +62,7 @@
 
 Požadavky: **macOS 14 Sonoma** nebo novější, Mac s **Apple Silicon**.
 
-Hashline je zdarma v [Mac App Store](https://apps.apple.com/app/hashline/idAPPSTOREID). Aktualizace obstará App Store.
+Hashline je zdarma v [Mac App Store](https://apps.apple.com/app/hashline/id6833908694). Aktualizace obstará App Store.
 
 **Přechod z verze z DMG:** smažte starou kopii z Aplikací a nainstalujte Hashline z App Store. Dokumenty i nastavení zůstanou. Při prvním spuštění se macOS zeptá, jestli nová verze smí k datům té předchozí: klikněte na **Přesto otevřít**. Klíče asistenta AI v Klíčence si vyžádají povolení znovu.
 

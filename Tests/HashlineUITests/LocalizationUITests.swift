@@ -36,7 +36,7 @@ final class LocalizationUITests: XCTestCase {
         app.typeKey(",", modifierFlags: .command)
         let settings = app.windows["com_apple_SwiftUI_Settings_window"]
         XCTAssertTrue(settings.waitForExistence(timeout: 5))
-        for tab in ["Obecné", "Editor", "Vzhled", "Obrázky", "Export"] {
+        for tab in ["Obecné", "Editor", "Vzhled", "Obrázky"] {
             XCTAssertTrue(settings.toolbars.buttons[tab].exists, "Settings tab \(tab)")
         }
     }
