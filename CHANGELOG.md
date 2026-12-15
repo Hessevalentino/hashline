@@ -2,6 +2,7 @@
 
 ## 1.0.0 – 2026-11-12 – první vydání v Mac App Store
 
+- V Mac App Store vyšla 2026-12-15 jako Hashline Markdown (https://apps.apple.com/cz/app/hashline-markdown/id6833908694). V pevninské Číně není dostupná, protože asistent AI by tam potřeboval místní povolení.
 - Hashline je nově jen v Mac App Store, zdarma. Aktualizace obstará App Store, aplikace už sama nic nehledá (konec DMG a Sparkle).
 - Export do Wordu, OpenDocument, RTF, ePub, LaTeX a dalších formátů přes Pandoc a Soubor ▸ Import přes Pandoc jsou pryč: aplikace z App Store nesmí spouštět jiné programy. Export do Markdownu, HTML, PDF a PNG zůstává. Pandoc jde dál použít ručně v Terminálu.
 - Nahrávání obrázků vlastním příkazem je pryč ze stejného důvodu. Vložené obrázky se dál ukládají do `assets/` vedle dokumentu.
