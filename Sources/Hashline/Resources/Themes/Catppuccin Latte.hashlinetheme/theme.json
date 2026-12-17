@@ -1,0 +1,114 @@
+{
+  "name": "Catppuccin Latte",
+  "appearance": "light",
+  "editor": {
+    "background": "#eff1f5",
+    "foreground": "#4c4f69",
+    "caret": "#0d5af4",
+    "selection": "#ccd0da",
+    "tokens": {
+      "H1": {
+        "color": "#8737ef",
+        "bold": true,
+        "size": 24
+      },
+      "H2": {
+        "color": "#8737ef",
+        "bold": true,
+        "size": 20
+      },
+      "H3": {
+        "color": "#8737ef",
+        "bold": true,
+        "size": 17
+      },
+      "H4": {
+        "color": "#8737ef",
+        "bold": true,
+        "size": 15
+      },
+      "H5": {
+        "color": "#8737ef",
+        "bold": true,
+        "size": 14
+      },
+      "H6": {
+        "color": "#8737ef",
+        "bold": true,
+        "size": 14
+      },
+      "EMPH": {
+        "color": "#3c3f57",
+        "italic": true
+      },
+      "STRONG": {
+        "color": "#3c3f57",
+        "bold": true
+      },
+      "STRIKE": {
+        "color": "#65687d"
+      },
+      "CODE": {
+        "color": "#307820"
+      },
+      "VERBATIM": {
+        "color": "#4c4f69"
+      },
+      "LINK": {
+        "color": "#0d5af4"
+      },
+      "AUTO_LINK_URL": {
+        "color": "#0d5af4"
+      },
+      "IMAGE": {
+        "color": "#b74301"
+      },
+      "LIST_BULLET": {
+        "color": "#b74301"
+      },
+      "LIST_ENUMERATOR": {
+        "color": "#b74301"
+      },
+      "BLOCKQUOTE": {
+        "color": "#65687d",
+        "italic": true
+      },
+      "HRULE": {
+        "color": "#65687d"
+      },
+      "COMMENT": {
+        "color": "#65687d"
+      },
+      "REFERENCE": {
+        "color": "#925d13"
+      }
+    }
+  },
+  "code": {
+    "comment": "#65687d",
+    "quote": "#65687d",
+    "keyword": "#8737ef",
+    "selector-tag": "#8737ef",
+    "tag": "#8737ef",
+    "name": "#8737ef",
+    "string": "#307820",
+    "regexp": "#307820",
+    "addition": "#307820",
+    "number": "#b74301",
+    "literal": "#b74301",
+    "title": "#0d5af4",
+    "section": "#0d5af4",
+    "attr": "#0d5af4",
+    "attribute": "#0d5af4",
+    "type": "#925d13",
+    "built_in": "#925d13",
+    "title.class": "#925d13",
+    "title.class.inherited": "#925d13",
+    "symbol": "#b74301",
+    "meta": "#b74301",
+    "variable": "#b74301",
+    "template-variable": "#b74301",
+    "deletion": "#d00f38",
+    "params": "#4c4f69"
+  }
+}

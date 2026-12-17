@@ -11,7 +11,7 @@ struct ThemeTests {
         let folders = try FileManager.default
             .contentsOfDirectory(at: Self.themesFolder, includingPropertiesForKeys: nil)
             .filter { $0.pathExtension == "hashlinetheme" }
-        #expect(folders.count >= 4)
+        #expect(folders.count >= 10)
         var appearances: [ThemeDefinition.Appearance] = []
         for folder in folders {
             let theme = try ThemeDefinition.decode(Data(contentsOf: folder.appendingPathComponent("theme.json")))
@@ -25,8 +25,8 @@ struct ThemeTests {
             // Dark themes are dark, light themes light: the appearance picks them.
             #expect(theme.styleTheme.isDark == (theme.appearance == .dark), "\(theme.name) brightness")
         }
-        #expect(appearances.filter { $0 == .light }.count >= 2)
-        #expect(appearances.filter { $0 == .dark }.count >= 2)
+        #expect(appearances.filter { $0 == .light }.count >= 5)
+        #expect(appearances.filter { $0 == .dark }.count >= 5)
     }
 
     @Test func conversionKeepsTokenStyles() throws {

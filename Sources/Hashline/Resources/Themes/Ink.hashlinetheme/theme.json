@@ -1,0 +1,114 @@
+{
+  "name": "Ink",
+  "appearance": "light",
+  "editor": {
+    "background": "#fcfcfa",
+    "foreground": "#24262b",
+    "caret": "#1f5fa8",
+    "selection": "#cfe0f5",
+    "tokens": {
+      "H1": {
+        "color": "#0f1013",
+        "bold": true,
+        "size": 24
+      },
+      "H2": {
+        "color": "#0f1013",
+        "bold": true,
+        "size": 20
+      },
+      "H3": {
+        "color": "#0f1013",
+        "bold": true,
+        "size": 17
+      },
+      "H4": {
+        "color": "#0f1013",
+        "bold": true,
+        "size": 15
+      },
+      "H5": {
+        "color": "#0f1013",
+        "bold": true,
+        "size": 14
+      },
+      "H6": {
+        "color": "#0f1013",
+        "bold": true,
+        "size": 14
+      },
+      "EMPH": {
+        "color": "#0f1013",
+        "italic": true
+      },
+      "STRONG": {
+        "color": "#0f1013",
+        "bold": true
+      },
+      "STRIKE": {
+        "color": "#686c74"
+      },
+      "CODE": {
+        "color": "#3f6b3a"
+      },
+      "VERBATIM": {
+        "color": "#24262b"
+      },
+      "LINK": {
+        "color": "#1f5fa8"
+      },
+      "AUTO_LINK_URL": {
+        "color": "#1f5fa8"
+      },
+      "IMAGE": {
+        "color": "#8a4b12"
+      },
+      "LIST_BULLET": {
+        "color": "#8a4b12"
+      },
+      "LIST_ENUMERATOR": {
+        "color": "#8a4b12"
+      },
+      "BLOCKQUOTE": {
+        "color": "#686c74",
+        "italic": true
+      },
+      "HRULE": {
+        "color": "#686c74"
+      },
+      "COMMENT": {
+        "color": "#686c74"
+      },
+      "REFERENCE": {
+        "color": "#5b4a8a"
+      }
+    }
+  },
+  "code": {
+    "comment": "#686c74",
+    "quote": "#686c74",
+    "keyword": "#1f5fa8",
+    "selector-tag": "#1f5fa8",
+    "tag": "#1f5fa8",
+    "name": "#1f5fa8",
+    "string": "#3f6b3a",
+    "regexp": "#3f6b3a",
+    "addition": "#3f6b3a",
+    "number": "#8a4b12",
+    "literal": "#8a4b12",
+    "title": "#0f1013",
+    "section": "#0f1013",
+    "attr": "#0f1013",
+    "attribute": "#0f1013",
+    "type": "#5b4a8a",
+    "built_in": "#5b4a8a",
+    "title.class": "#5b4a8a",
+    "title.class.inherited": "#5b4a8a",
+    "symbol": "#8a4b12",
+    "meta": "#8a4b12",
+    "variable": "#8a4b12",
+    "template-variable": "#8a4b12",
+    "deletion": "#a3302b",
+    "params": "#24262b"
+  }
+}

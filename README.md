@@ -73,7 +73,7 @@ Hashline je zdarma v [Mac App Store](https://apps.apple.com/app/hashline/id68339
 | ✍️ **Editor** | TextKit 2, zvýraznění Markdownu i bloků kódu (36 nejběžnějších jazyků), formátovací lišta, chytré seznamy, úprava tabulek tabulátorem |
 | 👁️ **Náhled** | GFM tabulky, úkoly, poznámky pod čarou, `[toc]`, emoji, matematika (KaTeX), diagramy (Mermaid), lokální i vzdálené obrázky, synchronní scrollování |
 | 🗂️ **Knihovna** | Libovolný počet složek dokumentů s podsložkami (správa v Nastavení ▸ Knihovna, vytváření i přesun do koše), strom složek, osnova, hledání v knihovně ⇧⌘F, rychlé otevření ⌘P, najít a nahradit s regexem, přesun do koše (pravé tlačítko nebo ⌘⌫) |
-| 🎨 **Vzhled** | Přepínač ☀︎ / ☾ v liště, témata `theme.json` + `theme.css` (Paper, Tomorrow Night, Solarized), písmo, výška řádku, šířka textu |
+| 🎨 **Vzhled** | Přepínač ☀︎ / ☾ v liště, témata `theme.json` + `theme.css` (deset vestavěných: Paper, Ink, Catppuccin Latte, Solarized Light a Dark, Gruvbox Light a Dark, Tomorrow Night, Nord, Dracula), písmo, výška řádku, šířka textu |
 | 📖 **Čtení** | Tlačítko s knížkou v liště (⌘/): jen vykreslený dokument jako čitelná stránka, bez zdrojového kódu |
 | 🧘 **Režimy** | Soustředění F8, psací stroj F9, stavový řádek se slovy, znaky a dobou čtení |
 | 📤 **Export** | Markdown (kopie kamkoli), HTML, PDF se záložkami, PNG |

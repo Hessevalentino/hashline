@@ -1,0 +1,114 @@
+{
+  "name": "Gruvbox Light",
+  "appearance": "light",
+  "editor": {
+    "background": "#fbf1c7",
+    "foreground": "#3c3836",
+    "caret": "#076678",
+    "selection": "#ebdbb2",
+    "tokens": {
+      "H1": {
+        "color": "#af3a03",
+        "bold": true,
+        "size": 24
+      },
+      "H2": {
+        "color": "#af3a03",
+        "bold": true,
+        "size": 20
+      },
+      "H3": {
+        "color": "#af3a03",
+        "bold": true,
+        "size": 17
+      },
+      "H4": {
+        "color": "#af3a03",
+        "bold": true,
+        "size": 15
+      },
+      "H5": {
+        "color": "#af3a03",
+        "bold": true,
+        "size": 14
+      },
+      "H6": {
+        "color": "#af3a03",
+        "bold": true,
+        "size": 14
+      },
+      "EMPH": {
+        "color": "#282828",
+        "italic": true
+      },
+      "STRONG": {
+        "color": "#282828",
+        "bold": true
+      },
+      "STRIKE": {
+        "color": "#6f645a"
+      },
+      "CODE": {
+        "color": "#6e690d"
+      },
+      "VERBATIM": {
+        "color": "#3c3836"
+      },
+      "LINK": {
+        "color": "#076678"
+      },
+      "AUTO_LINK_URL": {
+        "color": "#076678"
+      },
+      "IMAGE": {
+        "color": "#8f3f71"
+      },
+      "LIST_BULLET": {
+        "color": "#af3a03"
+      },
+      "LIST_ENUMERATOR": {
+        "color": "#af3a03"
+      },
+      "BLOCKQUOTE": {
+        "color": "#6f645a",
+        "italic": true
+      },
+      "HRULE": {
+        "color": "#6f645a"
+      },
+      "COMMENT": {
+        "color": "#6f645a"
+      },
+      "REFERENCE": {
+        "color": "#8c5b0f"
+      }
+    }
+  },
+  "code": {
+    "comment": "#6f645a",
+    "quote": "#6f645a",
+    "keyword": "#9d0006",
+    "selector-tag": "#9d0006",
+    "tag": "#9d0006",
+    "name": "#9d0006",
+    "string": "#6e690d",
+    "regexp": "#6e690d",
+    "addition": "#6e690d",
+    "number": "#8f3f71",
+    "literal": "#8f3f71",
+    "title": "#3d7151",
+    "section": "#3d7151",
+    "attr": "#3d7151",
+    "attribute": "#3d7151",
+    "type": "#8c5b0f",
+    "built_in": "#8c5b0f",
+    "title.class": "#8c5b0f",
+    "title.class.inherited": "#8c5b0f",
+    "symbol": "#af3a03",
+    "meta": "#af3a03",
+    "variable": "#af3a03",
+    "template-variable": "#af3a03",
+    "deletion": "#9d0006",
+    "params": "#3c3836"
+  }
+}

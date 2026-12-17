@@ -1,0 +1,114 @@
+{
+  "name": "Nord",
+  "appearance": "dark",
+  "editor": {
+    "background": "#2e3440",
+    "foreground": "#d8dee9",
+    "caret": "#81a1c1",
+    "selection": "#434c5e",
+    "tokens": {
+      "H1": {
+        "color": "#88c0d0",
+        "bold": true,
+        "size": 24
+      },
+      "H2": {
+        "color": "#88c0d0",
+        "bold": true,
+        "size": 20
+      },
+      "H3": {
+        "color": "#88c0d0",
+        "bold": true,
+        "size": 17
+      },
+      "H4": {
+        "color": "#88c0d0",
+        "bold": true,
+        "size": 15
+      },
+      "H5": {
+        "color": "#88c0d0",
+        "bold": true,
+        "size": 14
+      },
+      "H6": {
+        "color": "#88c0d0",
+        "bold": true,
+        "size": 14
+      },
+      "EMPH": {
+        "color": "#eceff4",
+        "italic": true
+      },
+      "STRONG": {
+        "color": "#eceff4",
+        "bold": true
+      },
+      "STRIKE": {
+        "color": "#919cb1"
+      },
+      "CODE": {
+        "color": "#a3be8c"
+      },
+      "VERBATIM": {
+        "color": "#d8dee9"
+      },
+      "LINK": {
+        "color": "#81a1c1"
+      },
+      "AUTO_LINK_URL": {
+        "color": "#81a1c1"
+      },
+      "IMAGE": {
+        "color": "#b691af"
+      },
+      "LIST_BULLET": {
+        "color": "#d18a74"
+      },
+      "LIST_ENUMERATOR": {
+        "color": "#d18a74"
+      },
+      "BLOCKQUOTE": {
+        "color": "#919cb1",
+        "italic": true
+      },
+      "HRULE": {
+        "color": "#919cb1"
+      },
+      "COMMENT": {
+        "color": "#919cb1"
+      },
+      "REFERENCE": {
+        "color": "#8fbcbb"
+      }
+    }
+  },
+  "code": {
+    "comment": "#919cb1",
+    "quote": "#919cb1",
+    "keyword": "#81a1c1",
+    "selector-tag": "#81a1c1",
+    "tag": "#81a1c1",
+    "name": "#81a1c1",
+    "string": "#a3be8c",
+    "regexp": "#a3be8c",
+    "addition": "#a3be8c",
+    "number": "#b691af",
+    "literal": "#b691af",
+    "title": "#88c0d0",
+    "section": "#88c0d0",
+    "attr": "#88c0d0",
+    "attribute": "#88c0d0",
+    "type": "#8fbcbb",
+    "built_in": "#8fbcbb",
+    "title.class": "#8fbcbb",
+    "title.class.inherited": "#8fbcbb",
+    "symbol": "#d18a74",
+    "meta": "#d18a74",
+    "variable": "#d18a74",
+    "template-variable": "#d18a74",
+    "deletion": "#cf8990",
+    "params": "#d8dee9"
+  }
+}

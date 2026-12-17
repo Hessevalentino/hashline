@@ -1,0 +1,114 @@
+{
+  "name": "Dracula",
+  "appearance": "dark",
+  "editor": {
+    "background": "#282a36",
+    "foreground": "#f8f8f2",
+    "caret": "#8be9fd",
+    "selection": "#44475a",
+    "tokens": {
+      "H1": {
+        "color": "#bd93f9",
+        "bold": true,
+        "size": 24
+      },
+      "H2": {
+        "color": "#bd93f9",
+        "bold": true,
+        "size": 20
+      },
+      "H3": {
+        "color": "#bd93f9",
+        "bold": true,
+        "size": 17
+      },
+      "H4": {
+        "color": "#bd93f9",
+        "bold": true,
+        "size": 15
+      },
+      "H5": {
+        "color": "#bd93f9",
+        "bold": true,
+        "size": 14
+      },
+      "H6": {
+        "color": "#bd93f9",
+        "bold": true,
+        "size": 14
+      },
+      "EMPH": {
+        "color": "#ffffff",
+        "italic": true
+      },
+      "STRONG": {
+        "color": "#ffffff",
+        "bold": true
+      },
+      "STRIKE": {
+        "color": "#96a0c2"
+      },
+      "CODE": {
+        "color": "#f1fa8c"
+      },
+      "VERBATIM": {
+        "color": "#f8f8f2"
+      },
+      "LINK": {
+        "color": "#8be9fd"
+      },
+      "AUTO_LINK_URL": {
+        "color": "#8be9fd"
+      },
+      "IMAGE": {
+        "color": "#bd93f9"
+      },
+      "LIST_BULLET": {
+        "color": "#ffb86c"
+      },
+      "LIST_ENUMERATOR": {
+        "color": "#ffb86c"
+      },
+      "BLOCKQUOTE": {
+        "color": "#96a0c2",
+        "italic": true
+      },
+      "HRULE": {
+        "color": "#96a0c2"
+      },
+      "COMMENT": {
+        "color": "#96a0c2"
+      },
+      "REFERENCE": {
+        "color": "#8be9fd"
+      }
+    }
+  },
+  "code": {
+    "comment": "#96a0c2",
+    "quote": "#96a0c2",
+    "keyword": "#ff79c6",
+    "selector-tag": "#ff79c6",
+    "tag": "#ff79c6",
+    "name": "#ff79c6",
+    "string": "#f1fa8c",
+    "regexp": "#f1fa8c",
+    "addition": "#f1fa8c",
+    "number": "#bd93f9",
+    "literal": "#bd93f9",
+    "title": "#50fa7b",
+    "section": "#50fa7b",
+    "attr": "#50fa7b",
+    "attribute": "#50fa7b",
+    "type": "#8be9fd",
+    "built_in": "#8be9fd",
+    "title.class": "#8be9fd",
+    "title.class.inherited": "#8be9fd",
+    "symbol": "#ffb86c",
+    "meta": "#ffb86c",
+    "variable": "#ffb86c",
+    "template-variable": "#ffb86c",
+    "deletion": "#ff7676",
+    "params": "#f8f8f2"
+  }
+}
