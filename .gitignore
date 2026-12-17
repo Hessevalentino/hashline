@@ -13,6 +13,7 @@ build/
 
 # Local only: website, design sources, project notes and AI tooling (not part of the source release)
 WEB/
+WEB-release/
 Design/
 LOGO-hashline.jpeg
 demoscene/
@@ -25,3 +26,13 @@ AGENTS.md
 .code-intel
 __pycache__/
 scripts/make-icon.swift
+
+# AI workflow (local only): OpenSpec, skills lock, worktrees, env
+openspec/
+skills-lock.json
+CLAUDE.local.md
+.worktrees/
+.superpowers/
+.env
+.env.*
+!.env.example
