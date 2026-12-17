@@ -6,4 +6,5 @@
 - `emoji.json` (HashlineCore) je odvozený z GitHub gemoji (https://github.com/github/gemoji), MIT. Viz `gemoji-LICENSE.txt`.
 - `katex.min.js` (HashlineCore) a `Styles/katex-inline.css` pochází z KaTeX 0.18.9 (https://katex.org), MIT. Viz `katex-LICENSE.txt`.
 - `mermaid.min.js.lzfse` je Mermaid 12.0.0 (https://mermaid.js.org), MIT, komprimovaný LZFSE. Viz `mermaid-LICENSE.txt`.
+- Sparkle 2 (https://sparkle-project.org), MIT, jen ve verzi z webu (kontrola aktualizací). Viz `Sparkle-LICENSE.txt`.
 - swift-markdown (Apache 2.0) a cmark-gfm (BSD 2-Clause), parser Markdownu. Viz `swift-markdown-LICENSE.txt` a `cmark-gfm-COPYING.txt`.

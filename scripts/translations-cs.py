@@ -35,10 +35,12 @@ CS = {
     "Allow Access": "Povolit přístup",
     "Allow Access…": "Povolit přístup…",
     "Appearance": "Vzhled",
+    "Automatically check for updates": "Automaticky hledat aktualizace",
     "Back": "Zpět",
     "Bold": "Tučně",
     "Bulleted List": "Odrážkový seznam",
     "Cancel": "Zrušit",
+    "Check for Updates…": "Zkontrolovat aktualizace…",
     "Choose Folder…": "Vybrat složku…",
     "Choose a folder for your Markdown documents. New documents are saved there.":
         "Vyberte složku pro své dokumenty v Markdownu. Nové dokumenty se ukládají do ní.",
@@ -56,6 +58,9 @@ CS = {
     "Delete Row": "Smazat řádek",
     "Discard your changes and show the version on disk": "Zahodit vaše změny a ukázat verzi z disku",
     "Documents": "Dokumenty",
+    "Updates": "Aktualizace",
+    "Hashline asks hashline.hesse.works for a new version after launch and once a day.":
+        "Hashline se po spuštění a jednou denně zeptá na hashline.hesse.works, jestli vyšla nová verze.",
     "Done": "Hotovo",
     "Download Images": "Stáhnout obrázky",
     "Download Remote Images to Assets Folder": "Stáhnout vzdálené obrázky do složky assets",

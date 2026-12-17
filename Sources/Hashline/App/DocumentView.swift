@@ -224,6 +224,9 @@ struct PreviewCommands: Commands {
     @AppStorage(AssistantSettings.showsPanelKey) private var showsAssistant = false
 
     var body: some Commands {
+        #if HASHLINE_WEB
+        CommandGroup(after: .appInfo) { UpdateCommand() }
+        #endif
         CommandGroup(after: .toolbar) {
             Button(showsLibrary ? String(localized: "Hide Library") : String(localized: "Show Library")) {
                 showsLibrary.toggle()

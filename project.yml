@@ -30,8 +30,13 @@ settings:
 packages:
   HashlineCore:
     path: .
-targets:
-  Hashline:
+  # Only HashlineWeb links it: the App Store build must not update itself (ADR 0022).
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    exactVersion: 2.11.0
+targetTemplates:
+  # Both variants are the same app with the same bundle ID; HashlineWeb adds the update check.
+  HashlineApp:
     type: application
     platform: macOS
     sources:
@@ -55,11 +60,35 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: cz.hashline.Hashline
         INFOPLIST_FILE: Support/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        CODE_SIGN_ENTITLEMENTS: Support/Hashline.entitlements
         GENERATE_INFOPLIST_FILE: NO
       configs:
         Profile:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: HASHLINE_TEST_HOOKS
+targets:
+  # Mac App Store (ADR 0020).
+  Hashline:
+    templates: [HashlineApp]
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: Support/Hashline.entitlements
+  # Notarized DMG on the website (ADR 0021, 0022): checks for new versions with Sparkle.
+  HashlineWeb:
+    templates: [HashlineApp]
+    dependencies:
+      - package: Sparkle
+    postBuildScripts:
+      - name: Add the update keys to Info.plist
+        # Relative path: PlistBuddy's Merge cannot take one with spaces.
+        script: cd "$SRCROOT/Support" && /usr/libexec/PlistBuddy -c "Merge Web-Info.plist" "$TARGET_BUILD_DIR/$INFOPLIST_PATH"
+        inputFiles:
+          - $(SRCROOT)/Support/Web-Info.plist
+          - $(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)
+        basedOnDependencyAnalysis: false
+    settings:
+      base:
+        CODE_SIGN_ENTITLEMENTS: Support/HashlineWeb.entitlements
+        # OTHER_SWIFT_FLAGS, not the conditions setting, which Debug and Profile replace.
+        OTHER_SWIFT_FLAGS: $(inherited) -D HASHLINE_WEB
   HashlineQuickLook:
     type: app-extension
     platform: macOS
@@ -103,3 +132,7 @@ schemes:
       targets:
         - package: HashlineCore/HashlineCoreTests
         - HashlineUITests
+  HashlineWeb:
+    build:
+      targets:
+        HashlineWeb: all

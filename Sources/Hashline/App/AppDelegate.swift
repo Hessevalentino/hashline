@@ -15,6 +15,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.servicesProvider = services
+        #if HASHLINE_WEB
+        Updater.shared.start()
+        #endif
         #if DEBUG || HASHLINE_TEST_HOOKS
         testSupport.applicationDidFinishLaunching()
         #endif

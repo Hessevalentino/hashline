@@ -58,6 +58,9 @@ struct GeneralSettingsView: View {
                 Toggle("Show the preview", isOn: $showsPreview)
                 Toggle("Show the sidebar", isOn: $showsLibrary)
             }
+            #if HASHLINE_WEB
+            UpdateSettings()
+            #endif
             AdvancedSettings()
         }
         .formStyle(.columns)

@@ -62,9 +62,12 @@
 
 Požadavky: **macOS 14 Sonoma** nebo novější, Mac s **Apple Silicon**.
 
-Hashline je zdarma v [Mac App Store](https://apps.apple.com/app/hashline/id6833908694). Aktualizace obstará App Store.
+Hashline je zdarma na dvou místech, funkce jsou stejné:
 
-**Přechod z verze z DMG:** smažte starou kopii z Aplikací a nainstalujte Hashline z App Store. Dokumenty i nastavení zůstanou. Při prvním spuštění se macOS zeptá, jestli nová verze smí k datům té předchozí: klikněte na **Přesto otevřít**. Klíče asistenta AI v Klíčence si vyžádají povolení znovu.
+- **[Mac App Store](https://apps.apple.com/app/hashline/id6833908694)** – aktualizace obstará App Store.
+- **[DMG z webu](https://hashline.hesse.works/#stahnout)** – podepsaný a notarizovaný Applem. Aplikace se po spuštění a jednou denně zeptá na novou verzi, po vašem potvrzení ji stáhne, ověří podpis a nainstaluje ([Sparkle](https://sparkle-project.org)). Kontrolu jde vypnout v Nastavení ▸ Obecné. Verze 1.0.0 a 1.0.1 z webu se ještě samy neaktualizují, novější DMG stáhněte ručně.
+
+**Přechod z DMG na App Store:** smažte starou kopii z Aplikací a nainstalujte Hashline z App Store. Dokumenty i nastavení zůstanou. Při prvním spuštění se macOS zeptá, jestli nová verze smí k datům té předchozí: klikněte na **Přesto otevřít**. Klíče asistenta AI v Klíčence si vyžádají povolení znovu.
 
 ## Funkce
 
@@ -133,7 +136,7 @@ Přepínač ☀︎ / ☾ v liště nebo podle systému. Editor i náhled mají v
 | Zvýraznění kódu | [highlight.js](https://highlightjs.org) v JavaScriptCore mimo hlavní vlákno |
 | Matematika a diagramy | [KaTeX](https://katex.org) (JavaScriptCore), [Mermaid](https://mermaid.js.org) |
 | Export | WebKit tisk a PDFKit (záložky) |
-| Distribuce | Mac App Store, podpis týmem s hardened runtime |
+| Distribuce | Mac App Store (schéma `Hashline`) a notarizovaný DMG s aktualizacemi přes [Sparkle](https://sparkle-project.org) (schéma `HashlineWeb`) |
 | Build a kvalita | XcodeGen, Swift Testing, XCUITest, SwiftLint, os_signpost + Instruments |
 
 Kód: ~11 900 řádků Swiftu v aplikaci a jádru (`HashlineCore`, testovatelné bez UI), ~2 500 řádků testů.
@@ -145,7 +148,7 @@ Kód: ~11 900 řádků Swiftu v aplikaci a jádru (`HashlineCore`, testovatelné
 | Latence psaní v 1MB dokumentu | < 16 ms | p50 ~6 ms, p95 ~7 ms |
 | Otevření 1MB souboru | < 200 ms | 187–202 ms |
 | Přepnutí režimu nebo tématu (1 MB) | < 50 ms | 2–40 ms (první přepnutí tématu až 70 ms) |
-| Velikost aplikace | < 15 MB | 8,6 MB |
+| Velikost aplikace | < 15 MB | 8,9 MB (App Store), 11,8 MB (DMG) |
 
 Měří se přes `os_signpost` v Instruments a skriptem `scripts/bench-typing.sh`.
 
@@ -184,8 +187,8 @@ scripts/                    vydání, lokalizace, měření a ověřovací skrip
 project.yml                 XcodeGen (Hashline.xcodeproj se generuje, není v gitu)
 ```
 
-Vydání nové verze do App Store Connect: `scripts/release.sh`.
+Vydání nové verze: `scripts/release.sh` (App Store Connect) a `scripts/release-web.sh` (DMG na web).
 
 ## Licence
 
-Hashline je open source pod licencí [MIT](LICENSE). Převzaté části (MacDown, highlight.js, KaTeX, Mermaid, gemoji, swift-markdown, cmark-gfm) mají vlastní licence, viz [Sources/Hashline/Resources/Licenses](Sources/Hashline/Resources/Licenses).
+Hashline je open source pod licencí [MIT](LICENSE). Převzaté části (MacDown, highlight.js, KaTeX, Mermaid, gemoji, swift-markdown, cmark-gfm, Sparkle) mají vlastní licence, viz [Sources/Hashline/Resources/Licenses](Sources/Hashline/Resources/Licenses).

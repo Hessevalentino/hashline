@@ -40,6 +40,9 @@ xcodebuild archive -project Hashline.xcodeproj -scheme Hashline -configuration R
   -destination "generic/platform=macOS" -derivedDataPath "$DD" -archivePath "$ARCHIVE" "${AUTH[@]}" \
   > "$OUT/archive.log" 2>&1 || { grep -E ": error:|error:" "$OUT/archive.log" | head -20; exit 1; }
 
+echo "== No updater in the App Store build (ADR 0022)"
+scripts/check-variant.sh appstore "$ARCHIVE/Products/Applications/Hashline.app"
+
 echo "== Export"
 DESTINATION=$([[ $EXPORT_ONLY == 1 ]] && echo export || echo upload)
 cat > "$OUT/ExportOptions.plist" <<PLIST

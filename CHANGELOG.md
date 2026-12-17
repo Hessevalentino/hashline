@@ -1,5 +1,11 @@
 # Změny
 
+## 1.0.2 – 2026-12-17 – jen verze z webu
+
+- Hashline stažený z webu si sám hlídá nové verze: po spuštění a potom jednou denně. Novou verzi nabídne, po potvrzení ji stáhne, ověří podpis a nainstaluje. Verze z App Store se nemění, aktualizuje ji App Store.
+- Ruční kontrola: menu Hashline ▸ Zkontrolovat aktualizace…. Automatickou kontrolu jde vypnout v Nastavení ▸ Obecné.
+- Verze 1.0.0 a 1.0.1 z webu tuhle novinku nemají, 1.0.2 je potřeba stáhnout ručně z https://hashline.hesse.works/. Dokumenty a nastavení zůstanou.
+
 ## 1.0.1 – 2026-12-17
 
 - Šest nových vestavěných témat: světlá Catppuccin Latte, Gruvbox Light a Ink, tmavá Dracula, Gruvbox Dark a Nord. S dosavadními čtyřmi je jich deset, vybírají se v Nastavení ▸ Vzhled.

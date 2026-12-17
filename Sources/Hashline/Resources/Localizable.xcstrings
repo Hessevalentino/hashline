@@ -585,6 +585,16 @@
         }
       }
     },
+    "Automatically check for updates": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automaticky hledat aktualizace"
+          }
+        }
+      }
+    },
     "Back": {
       "localizations": {
         "cs": {
@@ -631,6 +641,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zrušit"
+          }
+        }
+      }
+    },
+    "Check for Updates…": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zkontrolovat aktualizace…"
           }
         }
       }
@@ -1211,6 +1231,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Získat klíč"
+          }
+        }
+      }
+    },
+    "Hashline asks hashline.hesse.works for a new version after launch and once a day.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hashline se po spuštění a jednou denně zeptá na hashline.hesse.works, jestli vyšla nová verze."
           }
         }
       }
@@ -2829,6 +2859,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nová složka"
+          }
+        }
+      }
+    },
+    "Updates": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktualizace"
           }
         }
       }
