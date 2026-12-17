@@ -1,5 +1,9 @@
 # Změny
 
+## 1.0.1 – 2026-12-17
+
+- Šest nových vestavěných témat: světlá Catppuccin Latte, Gruvbox Light a Ink, tmavá Dracula, Gruvbox Dark a Nord. S dosavadními čtyřmi je jich deset, vybírají se v Nastavení ▸ Vzhled.
+
 ## 1.0.0 – 2026-11-12 – první vydání v Mac App Store
 
 - V Mac App Store vyšla 2026-12-15 jako Hashline Markdown (https://apps.apple.com/cz/app/hashline-markdown/id6833908694). V pevninské Číně není dostupná, protože asistent AI by tam potřeboval místní povolení.
