@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/icon.png" width="128" height="128" alt="Ikona aplikace Hashline">
+  <img src="docs/images/icon.png" width="128" height="128" alt="Ikona aplikace Hashline Markdown">
 </p>
 
-<h1 align="center">Hashline</h1>
+<h1 align="center">Hashline Markdown</h1>
 
 <p align="center">
   <strong>Nativní markdown editor pro macOS.</strong><br>
@@ -62,7 +62,7 @@
 
 Požadavky: **macOS 14 Sonoma** nebo novější, Mac s **Apple Silicon**.
 
-Hashline je zdarma, funkce jsou všude stejné:
+Hashline Markdown (zkráceně Hashline) je zdarma, funkce jsou všude stejné:
 
 - **[Mac App Store](https://apps.apple.com/app/hashline/id6833908694)** – aktualizace obstará App Store.
 - **Homebrew** – `brew install --cask hessevalentino/tap/hashline` nainstaluje stejný DMG jako web.
