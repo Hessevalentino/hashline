@@ -785,6 +785,16 @@
         }
       }
     },
+    "Copy as Rich Text": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopírovat jako formátovaný text"
+          }
+        }
+      }
+    },
     "Create": {
       "localizations": {
         "cs": {
@@ -1245,6 +1255,16 @@
         }
       }
     },
+    "Hashline opens Markdown files": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubory Markdown otevírá Hashline"
+          }
+        }
+      }
+    },
     "Heading": {
       "localizations": {
         "cs": {
@@ -1615,12 +1635,32 @@
         }
       }
     },
+    "Make Hashline the Default for Markdown": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nastavit Hashline jako výchozí pro Markdown"
+          }
+        }
+      }
+    },
     "Manage Library Folders…": {
       "localizations": {
         "cs": {
           "stringUnit": {
             "state": "translated",
             "value": "Spravovat složky knihovny…"
+          }
+        }
+      }
+    },
+    "Markdown Files": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soubory Markdown"
           }
         }
       }
@@ -2201,6 +2241,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rešerše na webu (každé hledání se platí zvlášť)"
+          }
+        }
+      }
+    },
+    "Rich Text": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formátovaný text"
           }
         }
       }
@@ -2952,6 +3002,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "assets/ vedle dokumentu"
+          }
+        }
+      }
+    },
+    "macOS did not make the change. In the Finder select a Markdown file, press ⌘I, choose Hashline under Open With and click Change All.": {
+      "localizations": {
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS změnu neprovedl. Ve Finderu vyberte soubor Markdown, stiskněte ⌘I, v části Otevřít v aplikaci zvolte Hashline a klikněte na Změnit vše."
           }
         }
       }

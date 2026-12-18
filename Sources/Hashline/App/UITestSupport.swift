@@ -14,6 +14,8 @@ import WebKit
 ///   and stop flow without focus and logs `Assistant self-test: …` (see AssistantFake).
 /// - `-HashlineAssistantLocalSelfTest ollama|lmstudio` sends one real instruction to a local server
 ///   and logs `Assistant local self-test: …` (see AssistantFake).
+/// - `-HashlineDefaultAppTest YES` asks macOS to make Hashline the default for Markdown, converts a
+///   sample to RTF (without touching the pasteboard) and logs `Default app test: …`.
 /// - `-HashlineToolbarTest YES` opens a second document, turns the assistant off and on and logs
 ///   `Toolbar test: …` with the number of assistant items in each window's toolbar.
 /// - `-HashlineModeBenchmark YES` switches each view mode on and off and logs the times
@@ -107,6 +109,7 @@ final class UITestSupport: NSObject {
         }
         startShowcaseHook(defaults)
         startAssistantHooks(defaults)
+        startDefaultAppHook(defaults)
         if defaults.bool(forKey: "HashlineModeBenchmark") {
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(4))
@@ -375,6 +378,22 @@ enum XSSProbe {
         let value = try? await webView.callAsyncJavaScript(script, arguments: [:], in: nil,
                                                            contentWorld: .defaultClient)
         return value as? String ?? "no result"
+    }
+}
+extension UITestSupport {
+    fileprivate func startDefaultAppHook(_ defaults: UserDefaults) {
+        if defaults.bool(forKey: "HashlineDefaultAppTest") {
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(3))
+                let before = DefaultApp.isDefault
+                let after = await DefaultApp.makeDefault()
+                let html = PlainTextRenderer.richHTML(from: "# Title\n\nSome **bold** text.\n\n| a |\n|---|\n| 1 |\n")
+                let size = EditorTextView.rtf(fromHTML: html)?.count ?? -1
+                let themes = ThemeStore.shared.themes.filter { $0.id.hasPrefix("GitHub") }.map(\.id)
+                Performance.logger.notice(
+                    "Default app test: before \(before) after \(after) rtf \(size) themes \(themes, privacy: .public)")
+            }
+        }
     }
 }
 #endif

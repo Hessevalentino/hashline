@@ -70,6 +70,13 @@ struct PlainTextRendererTests {
                 == "Title\n\nSome bold and link.\n\n• a\n• ☑ b\n\n1. one\n\ncode")
     }
 
+    @Test func richHTMLLeavesImagesOut() {
+        let html = PlainTextRenderer.richHTML(from: "**b** ![a](https://example.com/x.png) <img src=\"y.png\">")
+        #expect(html.contains("<strong>b</strong>"))
+        #expect(!html.lowercased().contains("<img"))
+        #expect(html.hasPrefix("<!DOCTYPE html>"))
+    }
+
     @Test func htmlForCopy() {
         #expect(PlainTextRenderer.html(from: "**b**") == "<p><strong>b</strong></p>\n")
     }

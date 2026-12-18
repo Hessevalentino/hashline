@@ -53,6 +53,13 @@ CS = {
     "Copy as HTML": "Kopírovat jako HTML",
     "Copy as Markdown": "Kopírovat jako Markdown",
     "Copy as Plain Text": "Kopírovat jako prostý text",
+    "Copy as Rich Text": "Kopírovat jako formátovaný text",
+    "Rich Text": "Formátovaný text",
+    "Markdown Files": "Soubory Markdown",
+    "Hashline opens Markdown files": "Soubory Markdown otevírá Hashline",
+    "Make Hashline the Default for Markdown": "Nastavit Hashline jako výchozí pro Markdown",
+    "macOS did not make the change. In the Finder select a Markdown file, press ⌘I, choose Hashline under Open With and click Change All.":
+        "macOS změnu neprovedl. Ve Finderu vyberte soubor Markdown, stiskněte ⌘I, v části Otevřít v aplikaci zvolte Hashline a klikněte na Změnit vše.",
     "Dark mode:": "Tmavý režim:",
     "Delete Column": "Smazat sloupec",
     "Delete Row": "Smazat řádek",

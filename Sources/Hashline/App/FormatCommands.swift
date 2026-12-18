@@ -85,6 +85,8 @@ struct FormatCommands: Commands {
             Divider()
             Button("Copy as Markdown") { sendFormatting(#selector(EditorTextView.copyAsMarkdown(_:))) }
             Button("Copy as HTML") { sendFormatting(#selector(EditorTextView.copyAsHTML(_:))) }
+            Button("Copy as Rich Text") { sendFormatting(#selector(EditorTextView.copyAsRichText(_:))) }
+                .keyboardShortcut("c", modifiers: [.command, .option, .shift])
             Button("Copy as Plain Text") { sendFormatting(#selector(EditorTextView.copyAsPlainText(_:))) }
         }
     }

@@ -58,6 +58,7 @@ struct GeneralSettingsView: View {
                 Toggle("Show the preview", isOn: $showsPreview)
                 Toggle("Show the sidebar", isOn: $showsLibrary)
             }
+            DefaultAppSettings()
             #if HASHLINE_WEB
             UpdateSettings()
             #endif

@@ -73,7 +73,7 @@ echo "Uploaded build $VERSION ($BUILD). App Store Connect processes it for a few
 
 echo "== Git"
 git add Support/Info.plist Support/QuickLook-Info.plist CHANGELOG.md
-git commit -m "Release $VERSION ($BUILD)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" || true
+git commit -m "Release $VERSION ($BUILD)" -m "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" || true
 git tag -f "v$VERSION"
 git push origin HEAD --tags
 echo "Done. Next: App Store Connect ▸ Hashline ▸ $VERSION ▸ choose build $BUILD ▸ Add for Review."

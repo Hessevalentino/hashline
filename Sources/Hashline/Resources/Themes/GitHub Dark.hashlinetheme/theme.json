@@ -1,0 +1,114 @@
+{
+  "name": "GitHub Dark",
+  "appearance": "dark",
+  "editor": {
+    "background": "#0d1117",
+    "foreground": "#f0f6fc",
+    "caret": "#4493f8",
+    "selection": "#264f78",
+    "tokens": {
+      "H1": {
+        "color": "#79c0ff",
+        "bold": true,
+        "size": 24
+      },
+      "H2": {
+        "color": "#79c0ff",
+        "bold": true,
+        "size": 20
+      },
+      "H3": {
+        "color": "#79c0ff",
+        "bold": true,
+        "size": 17
+      },
+      "H4": {
+        "color": "#79c0ff",
+        "bold": true,
+        "size": 15
+      },
+      "H5": {
+        "color": "#79c0ff",
+        "bold": true,
+        "size": 14
+      },
+      "H6": {
+        "color": "#79c0ff",
+        "bold": true,
+        "size": 14
+      },
+      "EMPH": {
+        "color": "#f0f6fc",
+        "italic": true
+      },
+      "STRONG": {
+        "color": "#ffffff",
+        "bold": true
+      },
+      "STRIKE": {
+        "color": "#9198a1"
+      },
+      "CODE": {
+        "color": "#a5d6ff"
+      },
+      "VERBATIM": {
+        "color": "#f0f6fc"
+      },
+      "LINK": {
+        "color": "#4493f8"
+      },
+      "AUTO_LINK_URL": {
+        "color": "#4493f8"
+      },
+      "IMAGE": {
+        "color": "#d2a8ff"
+      },
+      "LIST_BULLET": {
+        "color": "#ffa657"
+      },
+      "LIST_ENUMERATOR": {
+        "color": "#ffa657"
+      },
+      "BLOCKQUOTE": {
+        "color": "#9198a1",
+        "italic": true
+      },
+      "HRULE": {
+        "color": "#9198a1"
+      },
+      "COMMENT": {
+        "color": "#9198a1"
+      },
+      "REFERENCE": {
+        "color": "#7ee787"
+      }
+    }
+  },
+  "code": {
+    "comment": "#9198a1",
+    "quote": "#9198a1",
+    "keyword": "#ff7b72",
+    "selector-tag": "#ff7b72",
+    "tag": "#ff7b72",
+    "name": "#ff7b72",
+    "string": "#a5d6ff",
+    "regexp": "#a5d6ff",
+    "addition": "#a5d6ff",
+    "number": "#79c0ff",
+    "literal": "#79c0ff",
+    "title": "#d2a8ff",
+    "section": "#d2a8ff",
+    "attr": "#d2a8ff",
+    "attribute": "#d2a8ff",
+    "type": "#ffa657",
+    "built_in": "#ffa657",
+    "title.class": "#ffa657",
+    "title.class.inherited": "#ffa657",
+    "symbol": "#7ee787",
+    "meta": "#7ee787",
+    "variable": "#7ee787",
+    "template-variable": "#7ee787",
+    "deletion": "#ffa198",
+    "params": "#f0f6fc"
+  }
+}

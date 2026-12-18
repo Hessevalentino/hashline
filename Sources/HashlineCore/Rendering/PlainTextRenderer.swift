@@ -15,6 +15,23 @@ public enum PlainTextRenderer {
         HTMLRenderer.body(for: BlockMap(text: markdown).blocks)
     }
 
+    /// A small self-contained page for "Copy as Rich Text". Images are left out: the system's HTML
+    /// importer would fetch remote ones (a network request on copy) and cannot find relative ones.
+    /// A named font, because the system font's private name does not survive RTF in other apps.
+    public static func richHTML(from markdown: String) -> String {
+        let body = html(from: markdown)
+            .replacingOccurrences(of: "<img\\b[^>]*>", with: "", options: [.regularExpression, .caseInsensitive])
+        return """
+            <!DOCTYPE html><html><head><meta charset="utf-8"><style>
+            body { font: 14px "Helvetica Neue", Helvetica, sans-serif; }
+            code, pre { font-family: Menlo, monospace; font-size: 12px; }
+            blockquote { color: #666666; }
+            th, td { border: 1px solid #bbbbbb; padding: 3px 8px; }
+            </style></head><body>
+            \(body)</body></html>
+            """
+    }
+
     private static func block(_ node: Markup, indent: String) -> String {
         switch node {
         case let code as CodeBlock:

@@ -77,11 +77,11 @@ Hashline Markdown (zkráceně Hashline) je zdarma, funkce jsou všude stejné:
 | ✍️ **Editor** | TextKit 2, zvýraznění Markdownu i bloků kódu (36 nejběžnějších jazyků), formátovací lišta, chytré seznamy, úprava tabulek tabulátorem |
 | 👁️ **Náhled** | GFM tabulky, úkoly, poznámky pod čarou, `[toc]`, emoji, matematika (KaTeX), diagramy (Mermaid), lokální i vzdálené obrázky, synchronní scrollování |
 | 🗂️ **Knihovna** | Libovolný počet složek dokumentů s podsložkami (správa v Nastavení ▸ Knihovna, vytváření i přesun do koše), strom složek, osnova, hledání v knihovně ⇧⌘F, rychlé otevření ⌘P, najít a nahradit s regexem, přesun do koše (pravé tlačítko nebo ⌘⌫) |
-| 🎨 **Vzhled** | Přepínač ☀︎ / ☾ v liště, témata `theme.json` + `theme.css` (deset vestavěných: Paper, Ink, Catppuccin Latte, Solarized Light a Dark, Gruvbox Light a Dark, Tomorrow Night, Nord, Dracula), písmo, výška řádku, šířka textu |
+| 🎨 **Vzhled** | Přepínač ☀︎ / ☾ v liště, témata `theme.json` + `theme.css` (dvanáct vestavěných: Paper, Ink, GitHub Light a Dark, Catppuccin Latte, Solarized Light a Dark, Gruvbox Light a Dark, Tomorrow Night, Nord, Dracula), písmo, výška řádku, šířka textu |
 | 📖 **Čtení** | Tlačítko s knížkou v liště (⌘/): jen vykreslený dokument jako čitelná stránka, bez zdrojového kódu |
 | 🧘 **Režimy** | Soustředění F8, psací stroj F9, stavový řádek se slovy, znaky a dobou čtení |
-| 📤 **Export** | Markdown (kopie kamkoli), HTML, PDF se záložkami, PNG |
-| 🍎 **macOS** | Quick Look pro `.md` ve Finderu, Služby („Nový dokument Hashline s výběrem“), Sdílení, čeština a angličtina, přístupnost |
+| 📤 **Export** | Markdown (kopie kamkoli), HTML, PDF se záložkami, PNG; kopírování jako formátovaný text, HTML nebo prostý text |
+| 🍎 **macOS** | Quick Look pro `.md` ve Finderu, výchozí aplikace pro `.md` jedním tlačítkem v Nastavení, Služby („Nový dokument Hashline s výběrem“), Sdílení, čeština a angličtina, přístupnost |
 | 🤖 **Asistent AI** | Volitelný, ve výchozím stavu vypnutý (Nastavení ▸ Obecné ▸ Pokročilé). Chat u každého dokumentu s Claude, OpenAI nebo DeepSeek na vlastní klíč API (uložený jen v Klíčence), nebo s lokálním modelem v Ollamě či LM Studiu, kdy text neopustí Mac. Na požádání rovnou upravuje text, každý pokyn jde vrátit jedním ⌘Z, volitelná rešerše na webu se zdroji. Vidí jen svůj dokument. |
 | 🔒 **Bezpečnost** | App Sandbox, CSP, allow-list sanitizace HTML, test proti 77 XSS vektorům, ochrana proti nepřátelským dokumentům |
 

@@ -84,6 +84,27 @@ extension EditorTextView {
         pasteboard.setString(html, forType: .string)
     }
 
+    /// Formatted text for Mail, Notes or Pages: RTF, with the HTML and the readable text beside it.
+    @objc func copyAsRichText(_ sender: Any?) {
+        guard let markdown = selectedMarkdown() else { return }
+        let html = PlainTextRenderer.richHTML(from: markdown)
+        guard let rtf = Self.rtf(fromHTML: html) else { return }
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        pasteboard.setData(rtf, forType: .rtf)
+        pasteboard.setString(html, forType: .html)
+        pasteboard.setString(PlainTextRenderer.plainText(from: markdown), forType: .string)
+    }
+
+    // ponytail: the system's HTML importer runs synchronously on the main thread; fine for a
+    // selection or a normal document, a megabyte takes seconds. Move to TextKit attributes if it hurts.
+    static func rtf(fromHTML html: String) -> Data? {
+        let rich = NSAttributedString(html: Data(html.utf8),
+                                      options: [.characterEncoding: String.Encoding.utf8.rawValue],
+                                      documentAttributes: nil)
+        return rich.flatMap { $0.rtf(from: NSRange(location: 0, length: $0.length)) }
+    }
+
     @objc func copyAsPlainText(_ sender: Any?) {
         guard let markdown = selectedMarkdown() else { return }
         write(string: PlainTextRenderer.plainText(from: markdown))
@@ -124,6 +145,8 @@ extension EditorTextView {
         let copy = NSMenu(title: String(localized: "Copy As"))
         copy.addItem(withTitle: "Markdown", action: #selector(copyAsMarkdown(_:)), keyEquivalent: "")
         copy.addItem(withTitle: "HTML", action: #selector(copyAsHTML(_:)), keyEquivalent: "")
+        copy.addItem(withTitle: String(localized: "Rich Text"), action: #selector(copyAsRichText(_:)),
+                     keyEquivalent: "")
         copy.addItem(withTitle: String(localized: "Plain Text"), action: #selector(copyAsPlainText(_:)),
                      keyEquivalent: "")
 
