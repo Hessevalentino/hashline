@@ -1,5 +1,11 @@
 # Změny
 
+## 1.1.0 – 2026-12-18
+
+- Dvě nová témata v barvách GitHubu: GitHub Light a GitHub Dark. Náhled, export i editor vypadají jako README na GitHubu. Vestavěných témat je teď dvanáct, vybírají se v Nastavení ▸ Vzhled.
+- Kopírovat jako formátovaný text (⌥⇧⌘C, menu Úpravy a pravé tlačítko ▸ Kopírovat jako): výběr nebo celý dokument vložíte do Mailu, Poznámek nebo Pages s nadpisy, tučným písmem, seznamy a tabulkami. Obrázky se nekopírují.
+- Nastavení ▸ Obecné ▸ Soubory Markdown: jedním tlačítkem nastavíte Hashline jako výchozí aplikaci pro soubory `.md`.
+
 ## 1.0.2 – 2026-12-17 – jen verze z webu
 
 - Hashline stažený z webu si sám hlídá nové verze: po spuštění a potom jednou denně. Novou verzi nabídne, po potvrzení ji stáhne, ověří podpis a nainstaluje. Verze z App Store se nemění, aktualizuje ji App Store.
