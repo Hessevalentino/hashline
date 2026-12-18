@@ -177,12 +177,16 @@ cp "$CAST/appcast.xml" "$APPCAST"
 SIZE=$(stat -f %z "$DMG")
 SHA=$(shasum -a 256 "$DMG" | awk '{print $1}')
 print -r -- "$SHA  Hashline.dmg" > "$SITE/download/Hashline.dmg.sha256"
-MB=$(python3 -c "print(f'{$SIZE/1_000_000:.1f}'.replace('.', ','))")
+MB=$(python3 -c "print(f'{$SIZE/1_000_000:.1f}')")
 # Elements marked data-dmg="version|build|size|sha256" get the DMG's values, in WEB/ and the copy.
-for f in "$ROOT"/WEB/index.html "$SITE"/index.html; do
+# The English page (index.html) writes the size with a point, the Czech one (cs/) with a comma.
+for f in "$ROOT"/WEB/index.html "$ROOT"/WEB/cs/index.html "$SITE"/index.html "$SITE"/cs/index.html; do
+  [[ "$f" == */cs/index.html ]] && size=${MB/./,} || size=$MB
   sed -E -i '' -e "s|(data-dmg=\"version\">)[^<]*|\1$VERSION|g" -e "s|(data-dmg=\"build\">)[^<]*|\1$BUILD|g" \
-    -e "s|(data-dmg=\"size\">)[^<]*|\1$MB\&nbsp;MB|g" -e "s|(data-dmg=\"sha256\">)[^<]*|\1$SHA|g" "$f"
+    -e "s|(data-dmg=\"size\">)[^<]*|\1$size\&nbsp;MB|g" -e "s|(data-dmg=\"sha256\">)[^<]*|\1$SHA|g" "$f"
 done
-grep -q "data-dmg=\"sha256\">$SHA" "$SITE/index.html" || { echo "index.html has no data-dmg values" >&2; exit 1; }
+for f in "$SITE"/index.html "$SITE"/cs/index.html; do
+  grep -q "data-dmg=\"sha256\">$SHA" "$f" || { echo "$f has no data-dmg values" >&2; exit 1; }
+done
 echo "Done: $SITE (download/Hashline.dmg, $MB MB, SHA-256 $SHA)"
 echo "Upload WEB-release/ to the server, updates/appcast.xml last. Then: scripts/release-web.sh --check-live"
