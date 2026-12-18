@@ -62,9 +62,10 @@
 
 Požadavky: **macOS 14 Sonoma** nebo novější, Mac s **Apple Silicon**.
 
-Hashline je zdarma na dvou místech, funkce jsou stejné:
+Hashline je zdarma, funkce jsou všude stejné:
 
 - **[Mac App Store](https://apps.apple.com/app/hashline/id6833908694)** – aktualizace obstará App Store.
+- **Homebrew** – `brew install --cask hessevalentino/tap/hashline` nainstaluje stejný DMG jako web.
 - **[DMG z webu](https://hashline.hesse.works/#stahnout)** – podepsaný a notarizovaný Applem. Aplikace se po spuštění a jednou denně zeptá na novou verzi, po vašem potvrzení ji stáhne, ověří podpis a nainstaluje ([Sparkle](https://sparkle-project.org)). Kontrolu jde vypnout v Nastavení ▸ Obecné. Verze 1.0.0 a 1.0.1 z webu se ještě samy neaktualizují, novější DMG stáhněte ručně.
 
 **Přechod z DMG na App Store:** smažte starou kopii z Aplikací a nainstalujte Hashline z App Store. Dokumenty i nastavení zůstanou. Při prvním spuštění se macOS zeptá, jestli nová verze smí k datům té předchozí: klikněte na **Přesto otevřít**. Klíče asistenta AI v Klíčence si vyžádají povolení znovu.
