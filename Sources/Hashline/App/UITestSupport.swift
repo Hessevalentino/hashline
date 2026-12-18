@@ -187,20 +187,6 @@ final class UITestSupport: NSObject {
         }
     }
 
-    private func startShowcaseHook(_ defaults: UserDefaults) {
-        if defaults.bool(forKey: "HashlineShowcase") {
-            // Screenshots for the README: the window floats visible (WebKit does not paint covered
-            // windows) without activating the app, so it never takes the keyboard focus.
-            Task { @MainActor in
-                try? await Task.sleep(for: .seconds(2))
-                for window in NSApp.windows where window.isVisible && window.contentView != nil {
-                    window.level = .floating
-                    window.orderFrontRegardless()
-                }
-            }
-        }
-    }
-
     @MainActor
     private static func writeSnapshot(named name: String) async {
         // The frame view includes the title bar and toolbar.
@@ -378,22 +364,6 @@ enum XSSProbe {
         let value = try? await webView.callAsyncJavaScript(script, arguments: [:], in: nil,
                                                            contentWorld: .defaultClient)
         return value as? String ?? "no result"
-    }
-}
-extension UITestSupport {
-    fileprivate func startDefaultAppHook(_ defaults: UserDefaults) {
-        if defaults.bool(forKey: "HashlineDefaultAppTest") {
-            Task { @MainActor in
-                try? await Task.sleep(for: .seconds(3))
-                let before = DefaultApp.isDefault
-                let after = await DefaultApp.makeDefault()
-                let html = PlainTextRenderer.richHTML(from: "# Title\n\nSome **bold** text.\n\n| a |\n|---|\n| 1 |\n")
-                let size = EditorTextView.rtf(fromHTML: html)?.count ?? -1
-                let themes = ThemeStore.shared.themes.filter { $0.id.hasPrefix("GitHub") }.map(\.id)
-                Performance.logger.notice(
-                    "Default app test: before \(before) after \(after) rtf \(size) themes \(themes, privacy: .public)")
-            }
-        }
     }
 }
 #endif
