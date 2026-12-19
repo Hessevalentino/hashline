@@ -25,9 +25,17 @@ final class Updater {
             }
         }
     }
-    @ObservationIgnored private let controller = SPUStandardUpdaterController(
-        startingUpdater: false, updaterDelegate: nil, userDriverDelegate: nil)
+    /// The controller holds its delegate weakly.
+    @ObservationIgnored private let relaunchDelegate: RelaunchDelegate
+    @ObservationIgnored private let controller: SPUStandardUpdaterController
     @ObservationIgnored private var observation: NSKeyValueObservation?
+
+    private init() {
+        let delegate = RelaunchDelegate()
+        relaunchDelegate = delegate
+        controller = SPUStandardUpdaterController(
+            startingUpdater: false, updaterDelegate: delegate, userDriverDelegate: nil)
+    }
 
     static var isEnabled: Bool {
         #if DEBUG || HASHLINE_TEST_HOOKS
@@ -52,6 +60,37 @@ final class Updater {
     func checkForUpdates() {
         guard Self.isEnabled else { return }
         controller.checkForUpdates(nil)
+    }
+}
+
+private final class RelaunchDelegate: NSObject, SPUUpdaterDelegate {
+    func updaterWillRelaunchApplication(_ updater: SPUUpdater) {
+        RelaunchState.keepWindowsOnce()
+    }
+}
+
+/// An update quits the app in the middle of work: the launch that follows reopens the same
+/// documents, whatever “Close windows when quitting an application” says. An ordinary quit still
+/// follows the system setting.
+enum RelaunchState {
+    private static let systemKey = "NSQuitAlwaysKeepsWindows"
+    private static let markerKey = "restoresWindowsAfterUpdate"
+
+    static func keepWindowsOnce() {
+        let defaults = UserDefaults.standard
+        let own = Bundle.main.bundleIdentifier.flatMap { defaults.persistentDomain(forName: $0) }
+        // Someone who set the key for Hashline themselves keeps their choice.
+        guard own?[systemKey] == nil else { return }
+        defaults.set(true, forKey: systemKey)
+        defaults.set(true, forKey: markerKey)
+    }
+
+    /// Called at launch, after AppKit has decided what to restore.
+    static func clear() {
+        let defaults = UserDefaults.standard
+        guard defaults.bool(forKey: markerKey) else { return }
+        defaults.removeObject(forKey: systemKey)
+        defaults.removeObject(forKey: markerKey)
     }
 }
 

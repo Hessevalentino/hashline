@@ -107,9 +107,8 @@ final class UITestSupport: NSObject {
                 await Self.runExportTest(into: folder)
             }
         }
-        startShowcaseHook(defaults)
+        startSmallHooks(defaults)
         startAssistantHooks(defaults)
-        startDefaultAppHook(defaults)
         if defaults.bool(forKey: "HashlineModeBenchmark") {
             Task { @MainActor in
                 try? await Task.sleep(for: .seconds(4))

@@ -40,5 +40,25 @@ extension UITestSupport {
             }
         }
     }
+
+    /// `-HashlineRelaunchTest update` quits the way an update does: the next launch, started
+    /// without arguments, must show the same documents. `plain` is the control, an ordinary quit.
+    func startRelaunchHook(_ defaults: UserDefaults) {
+        #if HASHLINE_WEB
+        if let kind = defaults.string(forKey: "HashlineRelaunchTest") {
+            Task { @MainActor in
+                try? await Task.sleep(for: .seconds(4))
+                if kind == "update" { RelaunchState.keepWindowsOnce() }
+                NSApp.terminate(nil)
+            }
+        }
+        #endif
+    }
+
+    func startSmallHooks(_ defaults: UserDefaults) {
+        startShowcaseHook(defaults)
+        startDefaultAppHook(defaults)
+        startRelaunchHook(defaults)
+    }
 }
 #endif
