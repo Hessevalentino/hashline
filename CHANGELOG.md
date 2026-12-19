@@ -1,5 +1,9 @@
 # Změny
 
+## 1.1.1 – 2026-12-19 – jen verze z webu
+
+- Po aktualizaci se Hashline spustí se stejnými dokumenty, jaké byly otevřené před ní. Platí pro aktualizace z verze 1.1.1 a novějších; při běžném ukončení se dál řídí nastavením systému.
+
 ## 1.1.0 – 2026-12-18
 
 - Dvě nová témata v barvách GitHubu: GitHub Light a GitHub Dark. Náhled, export i editor vypadají jako README na GitHubu. Vestavěných témat je teď dvanáct, vybírají se v Nastavení ▸ Vzhled.
